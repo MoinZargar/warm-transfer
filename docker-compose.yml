@@ -16,3 +16,21 @@ services:
       POSTGRES_DB: wt
     ports:
       - "5432:5432"
+
+  # Optional: run tests and measurements without installing Python on the host.
+  #   docker compose --profile runner run --rm runner                       (all tests)
+  #   docker compose --profile runner run --rm runner python scripts/run_happy.py --n 10 --fast-path 1
+  runner:
+    profiles: ["runner"]
+    build: .
+    network_mode: "service:livekit"   # share LiveKit's localhost: signalling and media stay on 127.0.0.1
+    depends_on: [livekit, postgres]
+    environment:
+      LIVEKIT_URL: ws://localhost:7880
+      LIVEKIT_API_KEY: devkey
+      LIVEKIT_API_SECRET: secret
+      DATABASE_URL: postgresql://wt:wt@postgres:5432/wt
+      PYTHONPATH: scripts
+    volumes:
+      - ./reports:/app/reports
+      - ./traces:/app/traces

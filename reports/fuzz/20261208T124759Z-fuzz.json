@@ -292,7 +292,7 @@
         406.99,
         40.91
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz1-lk-c9859013.jsonl"
+      "trace": "traces/fz1-lk-c9859013.jsonl"
     },
     {
       "seed": 1,
@@ -379,7 +379,7 @@
         48.26,
         36.67
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz1-nolk-f90b167b.jsonl"
+      "trace": "traces/fz1-nolk-f90b167b.jsonl"
     },
     {
       "seed": 2,
@@ -440,7 +440,7 @@
         49.99,
         51.91
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz2-lk-16313518.jsonl"
+      "trace": "traces/fz2-lk-16313518.jsonl"
     },
     {
       "seed": 2,
@@ -506,7 +506,7 @@
         55.0,
         63.81
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz2-nolk-3ef18f8b.jsonl"
+      "trace": "traces/fz2-nolk-3ef18f8b.jsonl"
     },
     {
       "seed": 3,
@@ -578,7 +578,7 @@
         1788.91,
         1248.27
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz3-lk-056e92dd.jsonl"
+      "trace": "traces/fz3-lk-056e92dd.jsonl"
     },
     {
       "seed": 3,
@@ -666,7 +666,7 @@
         1539.67,
         1508.69
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz3-nolk-5e1ebf7a.jsonl"
+      "trace": "traces/fz3-nolk-5e1ebf7a.jsonl"
     },
     {
       "seed": 4,
@@ -720,7 +720,7 @@
         570.99,
         83.31
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz4-lk-a47f7fd2.jsonl"
+      "trace": "traces/fz4-lk-a47f7fd2.jsonl"
     },
     {
       "seed": 4,
@@ -781,7 +781,7 @@
         356.45,
         70.02
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz4-nolk-467ea3f8.jsonl"
+      "trace": "traces/fz4-nolk-467ea3f8.jsonl"
     },
     {
       "seed": 5,
@@ -847,7 +847,7 @@
         252.27,
         111.88
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz5-lk-2d77f787.jsonl"
+      "trace": "traces/fz5-lk-2d77f787.jsonl"
     },
     {
       "seed": 5,
@@ -923,7 +923,7 @@
         1516.48,
         1541.5
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz5-nolk-5308989d.jsonl"
+      "trace": "traces/fz5-nolk-5308989d.jsonl"
     },
     {
       "seed": 6,
@@ -992,7 +992,7 @@
         33.55,
         69.91
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz6-lk-60374b49.jsonl"
+      "trace": "traces/fz6-lk-60374b49.jsonl"
     },
     {
       "seed": 6,
@@ -1066,7 +1066,7 @@
         29.92,
         79.62
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz6-nolk-00ec43e8.jsonl"
+      "trace": "traces/fz6-nolk-00ec43e8.jsonl"
     },
     {
       "seed": 7,
@@ -1127,7 +1127,7 @@
         1110.92,
         69.49
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz7-lk-b461c179.jsonl"
+      "trace": "traces/fz7-lk-b461c179.jsonl"
     },
     {
       "seed": 7,
@@ -1195,7 +1195,7 @@
         200.46,
         87.35
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz7-nolk-43b7336e.jsonl"
+      "trace": "traces/fz7-nolk-43b7336e.jsonl"
     },
     {
       "seed": 8,
@@ -1257,7 +1257,7 @@
         462.15,
         380.43
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz8-lk-df8d4c64.jsonl"
+      "trace": "traces/fz8-lk-df8d4c64.jsonl"
     },
     {
       "seed": 8,
@@ -1327,7 +1327,7 @@
         495.88,
         57.72
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz8-nolk-540dba07.jsonl"
+      "trace": "traces/fz8-nolk-540dba07.jsonl"
     },
     {
       "seed": 9,
@@ -1377,7 +1377,7 @@
         30.34,
         31.22
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz9-lk-2a38a7b7.jsonl"
+      "trace": "traces/fz9-lk-2a38a7b7.jsonl"
     },
     {
       "seed": 9,
@@ -1436,7 +1436,7 @@
         75.64,
         62.9
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz9-nolk-efc15f83.jsonl"
+      "trace": "traces/fz9-nolk-efc15f83.jsonl"
     },
     {
       "seed": 10,
@@ -1488,7 +1488,7 @@
         1263.5,
         47.7
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz10-lk-8adefc77.jsonl"
+      "trace": "traces/fz10-lk-8adefc77.jsonl"
     },
     {
       "seed": 10,
@@ -1547,7 +1547,7 @@
         417.75,
         20.98
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz10-nolk-5ca37a82.jsonl"
+      "trace": "traces/fz10-nolk-5ca37a82.jsonl"
     },
     {
       "seed": 11,
@@ -1612,7 +1612,7 @@
         42.63,
         43.69
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz11-lk-3a5b1c29.jsonl"
+      "trace": "traces/fz11-lk-3a5b1c29.jsonl"
     },
     {
       "seed": 11,
@@ -1681,7 +1681,7 @@
         75.78,
         42.28
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz11-nolk-0b9a11cc.jsonl"
+      "trace": "traces/fz11-nolk-0b9a11cc.jsonl"
     },
     {
       "seed": 12,
@@ -1737,7 +1737,7 @@
         54.08,
         41.47
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz12-lk-7c953508.jsonl"
+      "trace": "traces/fz12-lk-7c953508.jsonl"
     },
     {
       "seed": 12,
@@ -1798,7 +1798,7 @@
         64.64,
         21.65
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz12-nolk-bd38245b.jsonl"
+      "trace": "traces/fz12-nolk-bd38245b.jsonl"
     },
     {
       "seed": 13,
@@ -1865,7 +1865,7 @@
         550.18,
         138.55
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz13-lk-27a54229.jsonl"
+      "trace": "traces/fz13-lk-27a54229.jsonl"
     },
     {
       "seed": 13,
@@ -1936,7 +1936,7 @@
         415.21,
         98.23
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz13-nolk-7b277012.jsonl"
+      "trace": "traces/fz13-nolk-7b277012.jsonl"
     },
     {
       "seed": 14,
@@ -1993,7 +1993,7 @@
         623.83,
         103.71
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz14-lk-6e792a4f.jsonl"
+      "trace": "traces/fz14-lk-6e792a4f.jsonl"
     },
     {
       "seed": 14,
@@ -2057,7 +2057,7 @@
         377.22,
         62.69
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz14-nolk-a0ebd25f.jsonl"
+      "trace": "traces/fz14-nolk-a0ebd25f.jsonl"
     },
     {
       "seed": 15,
@@ -2129,7 +2129,7 @@
         86.94,
         58.25
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz15-lk-54641dfe.jsonl"
+      "trace": "traces/fz15-lk-54641dfe.jsonl"
     },
     {
       "seed": 15,
@@ -2191,7 +2191,7 @@
         65.46,
         53.28
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz15-nolk-e3393cc6.jsonl"
+      "trace": "traces/fz15-nolk-e3393cc6.jsonl"
     },
     {
       "seed": 16,
@@ -2258,7 +2258,7 @@
         69.13,
         27.59
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz16-lk-667a8757.jsonl"
+      "trace": "traces/fz16-lk-667a8757.jsonl"
     },
     {
       "seed": 16,
@@ -2338,7 +2338,7 @@
         156.34,
         52.06
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz16-nolk-110bbb7b.jsonl"
+      "trace": "traces/fz16-nolk-110bbb7b.jsonl"
     },
     {
       "seed": 17,
@@ -2392,7 +2392,7 @@
         262.87,
         173.67
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz17-lk-7f5ceb76.jsonl"
+      "trace": "traces/fz17-lk-7f5ceb76.jsonl"
     },
     {
       "seed": 17,
@@ -2455,7 +2455,7 @@
         693.14,
         39.66
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz17-nolk-f3abfcc6.jsonl"
+      "trace": "traces/fz17-nolk-f3abfcc6.jsonl"
     },
     {
       "seed": 18,
@@ -2516,7 +2516,7 @@
         41.07,
         107.26
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz18-lk-dd505917.jsonl"
+      "trace": "traces/fz18-lk-dd505917.jsonl"
     },
     {
       "seed": 18,
@@ -2609,7 +2609,7 @@
         33.46,
         76.71
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz18-nolk-c3ddb8ab.jsonl"
+      "trace": "traces/fz18-nolk-c3ddb8ab.jsonl"
     },
     {
       "seed": 19,
@@ -2684,7 +2684,7 @@
         258.52,
         110.29
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz19-lk-5029dc64.jsonl"
+      "trace": "traces/fz19-lk-5029dc64.jsonl"
     },
     {
       "seed": 19,
@@ -2789,7 +2789,7 @@
         424.03,
         310.61
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz19-nolk-9ad04176.jsonl"
+      "trace": "traces/fz19-nolk-9ad04176.jsonl"
     },
     {
       "seed": 20,
@@ -2841,7 +2841,7 @@
         130.28,
         40.73
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz20-lk-c732298d.jsonl"
+      "trace": "traces/fz20-lk-c732298d.jsonl"
     },
     {
       "seed": 20,
@@ -2902,7 +2902,7 @@
         121.69,
         51.58
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz20-nolk-cdceb61b.jsonl"
+      "trace": "traces/fz20-nolk-cdceb61b.jsonl"
     },
     {
       "seed": 21,
@@ -2955,7 +2955,7 @@
         400.55,
         69.32
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz21-lk-7c6f7785.jsonl"
+      "trace": "traces/fz21-lk-7c6f7785.jsonl"
     },
     {
       "seed": 21,
@@ -3017,7 +3017,7 @@
         325.55,
         52.68
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz21-nolk-ba3af95f.jsonl"
+      "trace": "traces/fz21-nolk-ba3af95f.jsonl"
     },
     {
       "seed": 22,
@@ -3102,7 +3102,7 @@
         242.26,
         149.63
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz22-lk-60c0ded6.jsonl"
+      "trace": "traces/fz22-lk-60c0ded6.jsonl"
     },
     {
       "seed": 22,
@@ -3194,7 +3194,7 @@
         820.8,
         828.85
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz22-nolk-fe1125c4.jsonl"
+      "trace": "traces/fz22-nolk-fe1125c4.jsonl"
     },
     {
       "seed": 23,
@@ -3284,7 +3284,7 @@
         231.26,
         131.31
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz23-lk-ebaf55a7.jsonl"
+      "trace": "traces/fz23-lk-ebaf55a7.jsonl"
     },
     {
       "seed": 23,
@@ -3389,7 +3389,7 @@
         69.67,
         64.31
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz23-nolk-7066c4c1.jsonl"
+      "trace": "traces/fz23-nolk-7066c4c1.jsonl"
     },
     {
       "seed": 24,
@@ -3443,7 +3443,7 @@
         217.06,
         48.97
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz24-lk-e8636d44.jsonl"
+      "trace": "traces/fz24-lk-e8636d44.jsonl"
     },
     {
       "seed": 24,
@@ -3506,7 +3506,7 @@
         407.02,
         72.71
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz24-nolk-869f5fb0.jsonl"
+      "trace": "traces/fz24-nolk-869f5fb0.jsonl"
     },
     {
       "seed": 25,
@@ -3579,7 +3579,7 @@
         415.5,
         85.81
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz25-lk-8a5bbfb8.jsonl"
+      "trace": "traces/fz25-lk-8a5bbfb8.jsonl"
     },
     {
       "seed": 25,
@@ -3661,7 +3661,7 @@
         364.56,
         285.87
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz25-nolk-223d63da.jsonl"
+      "trace": "traces/fz25-nolk-223d63da.jsonl"
     },
     {
       "seed": 26,
@@ -3739,7 +3739,7 @@
         352.49,
         80.25
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz26-lk-94540b02.jsonl"
+      "trace": "traces/fz26-lk-94540b02.jsonl"
     },
     {
       "seed": 26,
@@ -3826,7 +3826,7 @@
         294.22,
         71.52
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz26-nolk-58f4a298.jsonl"
+      "trace": "traces/fz26-nolk-58f4a298.jsonl"
     },
     {
       "seed": 27,
@@ -3909,7 +3909,7 @@
         18.7,
         50.46
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz27-lk-2e7875a6.jsonl"
+      "trace": "traces/fz27-lk-2e7875a6.jsonl"
     },
     {
       "seed": 27,
@@ -3997,7 +3997,7 @@
         15.78,
         52.72
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz27-nolk-e5113ddf.jsonl"
+      "trace": "traces/fz27-nolk-e5113ddf.jsonl"
     },
     {
       "seed": 28,
@@ -4052,7 +4052,7 @@
         309.93,
         77.41
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz28-lk-c37cb783.jsonl"
+      "trace": "traces/fz28-lk-c37cb783.jsonl"
     },
     {
       "seed": 28,
@@ -4132,7 +4132,7 @@
         177.7,
         397.38
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz29-lk-46ef29c3.jsonl"
+      "trace": "traces/fz29-lk-46ef29c3.jsonl"
     },
     {
       "seed": 29,
@@ -4215,7 +4215,7 @@
         361.5,
         357.91
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz29-nolk-fc75bca7.jsonl"
+      "trace": "traces/fz29-nolk-fc75bca7.jsonl"
     },
     {
       "seed": 30,
@@ -4289,7 +4289,7 @@
         409.32,
         796.67
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz30-lk-c8c0c24d.jsonl"
+      "trace": "traces/fz30-lk-c8c0c24d.jsonl"
     },
     {
       "seed": 30,
@@ -4366,7 +4366,7 @@
         836.55,
         673.6
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz30-nolk-628dfd28.jsonl"
+      "trace": "traces/fz30-nolk-628dfd28.jsonl"
     },
     {
       "seed": 31,
@@ -4417,7 +4417,7 @@
         667.99,
         107.5
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz31-lk-2f4a505e.jsonl"
+      "trace": "traces/fz31-lk-2f4a505e.jsonl"
     },
     {
       "seed": 31,
@@ -4475,7 +4475,7 @@
         550.89,
         156.47
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz31-nolk-20bd4163.jsonl"
+      "trace": "traces/fz31-nolk-20bd4163.jsonl"
     },
     {
       "seed": 32,
@@ -4529,7 +4529,7 @@
         580.98,
         139.81
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz32-lk-8c029b06.jsonl"
+      "trace": "traces/fz32-lk-8c029b06.jsonl"
     },
     {
       "seed": 32,
@@ -4589,7 +4589,7 @@
         396.46,
         106.44
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz32-nolk-46a7580e.jsonl"
+      "trace": "traces/fz32-nolk-46a7580e.jsonl"
     },
     {
       "seed": 33,
@@ -4647,7 +4647,7 @@
         462.31,
         181.69
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz33-lk-7bd604b7.jsonl"
+      "trace": "traces/fz33-lk-7bd604b7.jsonl"
     },
     {
       "seed": 33,
@@ -4724,7 +4724,7 @@
         207.13,
         211.47
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz33-nolk-28a5652b.jsonl"
+      "trace": "traces/fz33-nolk-28a5652b.jsonl"
     },
     {
       "seed": 34,
@@ -4779,7 +4779,7 @@
         486.17,
         123.99
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz34-lk-44c81d3f.jsonl"
+      "trace": "traces/fz34-lk-44c81d3f.jsonl"
     },
     {
       "seed": 34,
@@ -4844,7 +4844,7 @@
         444.73,
         104.96
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz34-nolk-0d9d5ed6.jsonl"
+      "trace": "traces/fz34-nolk-0d9d5ed6.jsonl"
     },
     {
       "seed": 35,
@@ -4910,7 +4910,7 @@
         609.85,
         225.54
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz35-lk-2e863716.jsonl"
+      "trace": "traces/fz35-lk-2e863716.jsonl"
     },
     {
       "seed": 35,
@@ -4983,7 +4983,7 @@
         419.13,
         321.17
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz35-nolk-7dc75f25.jsonl"
+      "trace": "traces/fz35-nolk-7dc75f25.jsonl"
     },
     {
       "seed": 36,
@@ -5044,7 +5044,7 @@
         670.11,
         81.6
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz36-lk-46c6b5ef.jsonl"
+      "trace": "traces/fz36-lk-46c6b5ef.jsonl"
     },
     {
       "seed": 36,
@@ -5114,7 +5114,7 @@
         476.53,
         82.19
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz36-nolk-58ba7f3e.jsonl"
+      "trace": "traces/fz36-nolk-58ba7f3e.jsonl"
     },
     {
       "seed": 37,
@@ -5175,7 +5175,7 @@
         568.64,
         279.03
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz37-lk-5ba8d593.jsonl"
+      "trace": "traces/fz37-lk-5ba8d593.jsonl"
     },
     {
       "seed": 37,
@@ -5245,7 +5245,7 @@
         370.44,
         362.76
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz37-nolk-ddd7b437.jsonl"
+      "trace": "traces/fz37-nolk-ddd7b437.jsonl"
     },
     {
       "seed": 38,
@@ -5302,7 +5302,7 @@
         515.64,
         290.15
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz38-lk-9ec3c160.jsonl"
+      "trace": "traces/fz38-lk-9ec3c160.jsonl"
     },
     {
       "seed": 38,
@@ -5367,7 +5367,7 @@
         345.16,
         171.95
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz38-nolk-fef76db5.jsonl"
+      "trace": "traces/fz38-nolk-fef76db5.jsonl"
     },
     {
       "seed": 39,
@@ -5431,7 +5431,7 @@
         676.57,
         110.02
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz39-lk-ba84446b.jsonl"
+      "trace": "traces/fz39-lk-ba84446b.jsonl"
     },
     {
       "seed": 39,
@@ -5507,7 +5507,7 @@
         383.52,
         83.75
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz39-nolk-71513edf.jsonl"
+      "trace": "traces/fz39-nolk-71513edf.jsonl"
     },
     {
       "seed": 40,
@@ -5570,7 +5570,7 @@
         64.95,
         85.21
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz40-lk-9fdcf755.jsonl"
+      "trace": "traces/fz40-lk-9fdcf755.jsonl"
     },
     {
       "seed": 40,
@@ -5635,7 +5635,7 @@
         56.74,
         70.89
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz40-nolk-41870cf9.jsonl"
+      "trace": "traces/fz40-nolk-41870cf9.jsonl"
     },
     {
       "seed": 41,
@@ -5715,7 +5715,7 @@
         199.87,
         407.59
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz41-lk-7d534b45.jsonl"
+      "trace": "traces/fz41-lk-7d534b45.jsonl"
     },
     {
       "seed": 41,
@@ -5819,7 +5819,7 @@
         245.5,
         274.72
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz41-nolk-d69e0881.jsonl"
+      "trace": "traces/fz41-nolk-d69e0881.jsonl"
     },
     {
       "seed": 42,
@@ -5871,7 +5871,7 @@
         567.05,
         97.54
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz42-lk-7e1a14da.jsonl"
+      "trace": "traces/fz42-lk-7e1a14da.jsonl"
     },
     {
       "seed": 42,
@@ -5931,7 +5931,7 @@
         405.06,
         366.6
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz42-nolk-71c55dd8.jsonl"
+      "trace": "traces/fz42-nolk-71c55dd8.jsonl"
     },
     {
       "seed": 43,
@@ -5982,7 +5982,7 @@
         558.5,
         83.53
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz43-lk-caecfbad.jsonl"
+      "trace": "traces/fz43-lk-caecfbad.jsonl"
     },
     {
       "seed": 43,
@@ -6038,7 +6038,7 @@
         502.42,
         57.61
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz43-nolk-2996459b.jsonl"
+      "trace": "traces/fz43-nolk-2996459b.jsonl"
     },
     {
       "seed": 44,
@@ -6097,7 +6097,7 @@
         58.19,
         23.59
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz44-lk-8034921f.jsonl"
+      "trace": "traces/fz44-lk-8034921f.jsonl"
     },
     {
       "seed": 44,
@@ -6164,7 +6164,7 @@
         49.97,
         22.28
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz44-nolk-f680dbd4.jsonl"
+      "trace": "traces/fz44-nolk-f680dbd4.jsonl"
     },
     {
       "seed": 45,
@@ -6234,7 +6234,7 @@
         631.78,
         487.62
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz45-lk-c4911106.jsonl"
+      "trace": "traces/fz45-lk-c4911106.jsonl"
     },
     {
       "seed": 45,
@@ -6299,7 +6299,7 @@
         711.89,
         130.25
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz45-nolk-cb0fe76b.jsonl"
+      "trace": "traces/fz45-nolk-cb0fe76b.jsonl"
     },
     {
       "seed": 46,
@@ -6370,7 +6370,7 @@
         704.19,
         55.74
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz46-lk-3d28f894.jsonl"
+      "trace": "traces/fz46-lk-3d28f894.jsonl"
     },
     {
       "seed": 46,
@@ -6445,7 +6445,7 @@
         519.08,
         111.84
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz46-nolk-f4a58898.jsonl"
+      "trace": "traces/fz46-nolk-f4a58898.jsonl"
     },
     {
       "seed": 47,
@@ -6509,7 +6509,7 @@
         136.7,
         32.67
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz47-lk-e6de4853.jsonl"
+      "trace": "traces/fz47-lk-e6de4853.jsonl"
     },
     {
       "seed": 47,
@@ -6580,7 +6580,7 @@
         93.52,
         46.17
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz47-nolk-1d473423.jsonl"
+      "trace": "traces/fz47-nolk-1d473423.jsonl"
     },
     {
       "seed": 48,
@@ -6657,7 +6657,7 @@
         195.19,
         316.89
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz48-lk-dd95cb0d.jsonl"
+      "trace": "traces/fz48-lk-dd95cb0d.jsonl"
     },
     {
       "seed": 48,
@@ -6745,7 +6745,7 @@
         216.85,
         219.13
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz48-nolk-66ef4b5b.jsonl"
+      "trace": "traces/fz48-nolk-66ef4b5b.jsonl"
     },
     {
       "seed": 49,
@@ -6814,7 +6814,7 @@
         76.46,
         44.36
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz49-lk-6c07b9d3.jsonl"
+      "trace": "traces/fz49-lk-6c07b9d3.jsonl"
     },
     {
       "seed": 49,
@@ -6892,7 +6892,7 @@
         93.05,
         36.03
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz49-nolk-5e654876.jsonl"
+      "trace": "traces/fz49-nolk-5e654876.jsonl"
     },
     {
       "seed": 50,
@@ -6950,7 +6950,7 @@
         56.31,
         54.24
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz50-lk-c17e9e47.jsonl"
+      "trace": "traces/fz50-lk-c17e9e47.jsonl"
     },
     {
       "seed": 50,
@@ -7038,7 +7038,7 @@
         136.95,
         61.95
       ],
-      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz50-nolk-2f047f99.jsonl"
+      "trace": "traces/fz50-nolk-2f047f99.jsonl"
     }
   ]
 }

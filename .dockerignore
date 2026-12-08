@@ -1,0 +1,8 @@
+.venv/
+.env
+.git/
+traces/
+reports/
+__pycache__/
+.pytest_cache/
+.claude/

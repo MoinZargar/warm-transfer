@@ -14,6 +14,7 @@ import asyncio
 import dataclasses
 import random
 import time
+from pathlib import Path
 
 from .analysis import agreement, summarize
 from .bots.priya import Behaviour, PriyaScript
@@ -22,6 +23,7 @@ from .harness import Harness
 from .phases import Event, Phase
 from .resets import inject
 
+ROOT = Path(__file__).resolve().parents[2]
 TRANSFER_LIMIT_S = 20.0
 INJECT_TIMEOUT_S = 10.0
 FAULTS = ("ravi_resume", "ravi_full_reconnect", "ravi_rejoin", "aria_resume", "aria_full_reconnect")
@@ -31,6 +33,14 @@ BEHAVIOUR_WEIGHTS = {
     Behaviour.ANSWER: 4, Behaviour.NO_ANSWER: 1, Behaviour.DECLINE: 1, Behaviour.VOICEMAIL: 1,
     Behaviour.SILENT: 1, Behaviour.HANGUP_DURING_BRIEFING: 1, Behaviour.HANGUP_AFTER_CONNECT: 1,
 }
+
+
+def _rel(path) -> str:
+    """Repo-relative trace path, so reports carry no machine-specific directories."""
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return Path(path).name
 
 
 @dataclasses.dataclass
@@ -110,7 +120,8 @@ async def run_seed(seed: int, cfg: Settings, *, lock_enabled: bool) -> dict:
             p = await h.phase()
             task = h.dialer._task
             human_done = task is None or task.done()  # Priya's script finished (e.g. hang-up after connect)
-            if p in (Phase.TALKING, Phase.CONNECTED, Phase.DONE) and not h.aria.controller.timers.active()                     and human_done:
+            settled = p in (Phase.TALKING, Phase.CONNECTED, Phase.DONE)
+            if settled and not h.aria.controller.timers.active() and human_done:
                 break
             await asyncio.sleep(0.1)
         else:
@@ -133,5 +144,5 @@ async def run_seed(seed: int, cfg: Settings, *, lock_enabled: bool) -> dict:
             "hold_entry_tail_ms": s["hold_entry_tail_ms"], "max_dead_air_ms": s["max_dead_air_ms"],
             "mismatches": mism, "stale_writes": len(h.trace.of("stale_write", call_id=h.call_id)),
             "apply_aborts": len(h.trace.of("apply_abort", call_id=h.call_id)),
-            "reconcile_latency_ms": s["reconcile_latency_ms"], "trace": str(h.trace.path),
+            "reconcile_latency_ms": s["reconcile_latency_ms"], "trace": _rel(h.trace.path),
         }
