@@ -47,6 +47,10 @@ class Harness:
         await self.aria.start()
         await self.ravi.join()
 
+    def mark_reset(self, kind: str):
+        """Trace marker for an injected reset; exposure right after it is graded as reset_tail."""
+        self.trace.emit("reset", call_id=self.call_id, reset=kind)
+
     async def phase(self) -> Phase:
         return (await self.db.get_call(self.call_id)).phase
 

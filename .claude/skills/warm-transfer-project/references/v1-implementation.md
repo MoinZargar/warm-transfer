@@ -313,10 +313,110 @@ Built: `migrations/001_init.sql`, `src/wt/{config,db,phases,tracks,apply,control
 - Caller drop: `caller_left` fires only if Ravi is still absent after `CALLER_GRACE_S` (3 s), so a rejoin (case 8a) doesn't end the call.
 - Python >= 3.12 (required by numpy 2.5.5).
 
+## Findings: failure cases 1–7 (2026-12-08)
+
+`tests/test_scenarios.py` has one end-to-end test per case, using shortened timers (ring 3 s, briefing deadline 3 s, caller grace 1.5 s). Every test asserts the transition sequence in Postgres, the final hearing for Ravi and Aria, that Priya was removed (on cancel), and an analyzer verdict of `pass`. The full suite is **24/24 passing** (12 pure + 12 integration, 62 s).
+
+| Case | Test | Sequence asserted |
+|---|---|---|
+| 1 no answer | `test_case1_no_answer_ring_timeout` | transfer_requested, dial_started, ring_timeout; back to TALKING |
+| 1 decline | `test_case1_decline` | … human_answered, human_declined; back to TALKING |
+| 2 voicemail | `test_case2_voicemail` | … human_answered, human_voicemail; back to TALKING |
+| 3 silent human | `test_case3_silent_human_briefing_deadline` | … human_answered, briefing_deadline; back to TALKING |
+| 4 hang-up in briefing | `test_case4_hangup_during_briefing` | … human_answered, human_left; back to TALKING |
+| 5 hang-up after connect | `test_case5_hangup_after_connect_handback` | … briefing_done, human_left; Aria takes Ravi back, unparked |
+| 6 connect fails | `test_case6_connect_fails` | injected failure in CONNECTED apply stage 2, then connect_failed; back to TALKING |
+| 7 caller leaves | `test_case7_caller_leaves[TALKING/DIALING/BRIEFING/CONNECTED]` | … caller_left, DONE, room deleted, no timers left |
+| timer guard | `test_stale_ring_timer_is_ignored` | a late ring timer (stamped at DIALING) is ignored in BRIEFING |
+
+### Decision: the human-join exposure is measured, not prevented (Moin, 2026-12-08)
+
+- **What happens:** when Priya publishes `priya-voice`, LiveKit gives Ravi a default subscription to it. The fast path usually wins this race, but not always.
+- **First failure-case run:** decline and voicemail lost the race, with Ravi hearing Priya for **83.1 ms** and **69.2 ms** while on hold. This is the start of the human's greeting, **not the briefing**: `aria-voice` is already blocked before the human joins.
+- **Why it can't be fixed with subscriptions:** an unsubscribe can't name a track that doesn't exist yet. Publisher-side allow-lists (`set_track_subscription_permissions`) could prevent it, but they go beyond Synthio's subscription-only design. Moin chose to **keep the design and measure the window**. Allow-lists are not built.
+- **How it is graded** (`analysis.py`): an exposure to `priya-voice` only, starting within 500 ms of its `track_published`, is classified as `human_join_tail`. It is recorded on every run and must stay under **HUMAN_JOIN_BUDGET_MS = 150 ms**. **That budget was set after seeing 69 and 83 ms; say so in the write-up.** Any other exposure is still a `leak` and fails the run.
+- **Happy path, 10 runs** (`reports/happy-path/20261208T105107Z-happy-fp1.json`):
+  - human-join tail in **3/10 runs**: p50 78.5 ms, max 86.7 ms
+  - 0 leaks; 10/10 pass
+  - hold-entry tail: p50 130.9 ms, max 156.9 ms
+  - max dead air: p50 20 ms, max 107.6 ms
+  - fast path: p50 23.3 ms, p95 53.4 ms
+  - The earlier 10-run happy batch had 0/10 join tails, so the race outcome varies between batches.
+
+### Possible fix for the human-join gap (documented, NOT built; Moin, 2026-12-08)
+
+- **Idea:** a publisher-side allow-list on the human's client.
+  1. Before publishing `priya-voice`, Priya's client calls `local_participant.set_track_subscription_permissions(allow_all_participants=False, participant_permissions=[aria only])`. LiveKit then enforces it, so Ravi's default subscription is refused: a guaranteed 0 ms, not a race.
+  2. At `briefing_done`, Aria sends `allow_caller` on `wt.control`. Priya's client adds Ravi to the list, and the controller subscribes Ravi to `priya-voice`. Stage ordering keeps hold music on until then, so there is no dead air.
+- **Limits:**
+  - It needs the human's client to cooperate: our bot, or a nurse web app we control. It can't work for a human dialed over the phone network (SIP); that case keeps the measured gap.
+  - It goes beyond Synthio's subscription-only design, so present it as an add-on, credited.
+  - It adds one message round trip at connect. Measure it if built.
+- **Unverified (check before building):**
+  - Does publisher permission block auto-subscribe on self-hosted LiveKit 1.13.11?
+  - Does a server-side `UpdateSubscriptions` for Ravi take effect once permission is granted, or does it need a retry?
+- **Related idea** for the reset work: the same allow-list on Aria's own `aria-voice` could block the briefing leak when Ravi rejoins (case 8a). Not built.
+
+### Fixes made along the way
+
+- **Analyzer:** silence while Ravi himself is disconnected (after he hangs up, or between leave and rejoin) is no longer counted as dead air. Case 7 had failed on this with about 1.5 s of "dead air" that was really Ravi's absence.
+- `END_CALL` now deletes the room (the plan says "end the room"). Before, it only removed the human.
+
+## Findings: resets during briefing, case 8 (2026-12-08)
+
+Code: `src/wt/resets.py`, `tests/test_resets.py`, `scripts/run_resets.py`.
+
+**Setup:** each run starts a transfer and waits until BRIEFING is applied (Ravi hears only music, Aria hears Priya). It then injects one reset and lets Priya put him through.
+
+**Grading:**
+- Exposure starting within 5 s after the reset is graded `reset_tail`, with a budget of **RESET_BUDGET_MS = 300 ms. This budget was set before the first reset run.**
+- A probe gap over 1 s means the run was paused, and the run is graded `uncertain`.
+
+### Final numbers
+
+Source: `reports/resets/20261208T115704Z-resets-fp1.json`, 10 runs per kind, fast path on, local Docker. This matrix ran before the ack/retry change below. That change touches only the human's control messages, not the reset path.
+
+| Reset during BRIEFING | Verdicts | Runs where Ravi heard aria/priya | Exposure p50 / max | Max dead air p50 / max |
+|---|---|---|---|---|
+| Ravi ICE resume | 10 pass | 0/10 | — | 20 / 20 ms |
+| Ravi SDK full reconnect | 10 pass | 6/10 | 169.8 / 284.6 ms | 207.2 / 279.1 ms |
+| Ravi disconnect + rejoin (8a) | 10 pass | 0/10 | — | 20 / 49.6 ms |
+| Aria ICE resume | 10 pass | 0/10 | — | 20 / 110.4 ms |
+| Aria SDK full reconnect (8b) | 10 pass | 2/10 | 62.5 / 72.3 ms | 398.6 / 419.1 ms |
+
+- 0 leaks outside the reset window in all 50 runs.
+- Reconcile latency (all triggers): p50 56–74 ms, p95 474–629 ms.
+
+**LiveKit server restart (8c),** one opt-in run (`RUN_SERVER_RESTART=1`, trace `traces/c8-server-restart-5f942058.jsonl`):
+- The server was down for about 14 s (`docker compose restart` took 17.5 s).
+- All three SDKs reconnected on their own: Aria +18.1 s, Priya +18.4 s, Ravi +26.3 s.
+- The phase survived in Postgres, and the transfer completed to CONNECTED with correct routing.
+- **0 privacy exposure.**
+- Verdict `fail`, only because of **22.6 s of dead air**: no audio can flow while the media server is down. One run only; repeat if it matters for the write-up.
+
+### What the reset runs found and fixed
+
+1. **False hang-up on Aria's own reconnect (bug, fixed).** During a full reconnect, Aria's SDK reports every remote participant as disconnected and then back about 20 ms later. The controller took "Priya disconnected" as `human_left`, cancelled the transfer and hung up on her. Fix (`controller.human_disconnected`): confirm with `ListParticipants` before cancelling. A real hang-up is already gone on the server, so this adds no wait.
+2. **Aria's republish: the server lags the SDK (gap, fixed).** First matrix (`reports/resets/20261208T113615Z-resets-fp1.json`, before the fix): `aria_full_reconnect` **failed 7/10**, with Ravi hearing the **briefing** for up to **2163.6 ms**.
+   - Cause: Aria's SDK reports the republished track (new sid) before the server lists it. The fast-path unsubscribe for that sid is accepted silently and does nothing (see the reset-leak findings). The server then publishes the track, Ravi auto-subscribes, and no further event fires until the 5 s periodic reconcile.
+   - Fix 1: a new trigger, `local_track_subscribed`, runs the fast path on any subscription to Aria's tracks.
+   - Fix 2: while the server's track list lags Aria's own view, reconcile again every 100 ms (up to 30 times).
+   - Result: exposure in 2/10 runs, max 72.3 ms.
+3. **Ravi's full reconnect: limited by event order (measured, not fixable with subscriptions).** The server re-subscribes Ravi to everything about 130 ms **before** it tells Aria that Ravi is back. In the inspected run: Ravi re-subscribed at +263 ms, `participant_connected` reached Aria at +391 ms, the fast path unsubscribed at +419 ms, and the audio stopped about +531 ms.
+   - Exposure: p50 169.8 ms, max 284.6 ms, under the 300 ms budget in this matrix. The first matrix had one run at 309.9 ms, which failed.
+   - The documented (not built) publisher-side allow-list on `aria-voice` would close this, because that list is Aria's state and survives Ravi's reconnect.
+4. **Dead air on Aria's full reconnect (inherent, documented).** The hold music is published by Aria, so while her session rebuilds, Ravi hears nothing: p50 398.6 ms, max 419.1 ms. That is under the 500 ms limit here; one earlier run reached 534.6 ms and failed. Publishing music from a separate participant would remove this. Not built.
+5. **Lost control message (bug, fixed).** In one full-suite run, Priya's `decline` arrived before Aria's SDK knew Priya, so it had no known sender and was dropped. The call still resolved (the briefing deadline handed back to Aria), but late. Fix: Aria acks each control message, and the bot re-sends every 300 ms until acked (up to 10 times). Duplicates are harmless, because events that don't fit the phase are ignored. The retry was needed 3 times across the following traces, including `put_through` during the server restart.
+6. **Laptop standby, not a hang.** A `ravi_rejoin` run took 1538 s. Windows Kernel-Power events 506/507 show Modern Standby from 16:36:37 to 17:01:44 IST, matching a 1499 s gap in the LiveKit server log. The earlier 13-minute "hang" overlapped a standby too (15:34:44 to 15:37:30 IST). Now any probe gap over 1 s grades the run `uncertain`. **Keep the machine awake during long runs.**
+
+Full suite after all fixes: **29 passed, 1 skipped** (server restart, opt-in), 109 s.
+
 How to run:
 - `docker compose up -d`
 - `.venv/Scripts/python -m pytest -q`
 - `.venv/Scripts/python scripts/run_happy.py --n 10 --fast-path 1`
+- `PYTHONPATH=scripts .venv/Scripts/python -u scripts/run_resets.py --n 10`
+- `RUN_SERVER_RESTART=1 .venv/Scripts/python -m pytest tests/test_resets.py -k server_restart -s` (restarts the LiveKit container)
 
 ## Day plan (about 7 working days; adjust with Moin)
 

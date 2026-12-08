@@ -46,6 +46,7 @@ class CallController:
         self.phase_cache: Phase | None = None       # last phase this controller wrote or read
         self.view: View | None = None
         self.closed = False
+        self._behind_retries = 0
 
     # ------------------------------------------------------------------ plumbing
 
@@ -147,7 +148,12 @@ class CallController:
             self.timers.cancel_all()
             if self._periodic:
                 self._periodic.cancel()
-            self.trace.emit("call_ended", call_id=self.call_id)
+            try:
+                await self.lk.room.delete_room(api.DeleteRoomRequest(room=self.room))
+                deleted = True
+            except api.ServerError:
+                deleted = False
+            self.trace.emit("call_ended", call_id=self.call_id, room_deleted=deleted)
 
     # ------------------------------------------------------------------ reconcile
 
@@ -155,6 +161,30 @@ class CallController:
         t = self.trace.now_ms()
         async with self._guard():
             await self._reconcile_locked(trigger, t)
+
+    BEHIND_RETRY_S = 0.1
+    BEHIND_MAX_RETRIES = 30   # ~3 s
+
+    def _retry_if_server_behind(self, snap):
+        """Aria's SDK can report a (re)published track before the server lists it. An unsubscribe
+        for a sid the server doesn't know yet is accepted silently and does nothing, and no later
+        event fires when the server catches up. So while the server's list lags Aria's own view,
+        reconcile again shortly."""
+        if self.view is None:
+            return
+        _, local = self.view()
+        behind = sorted(n for n in ("aria-voice", "hold-music")
+                        if n in local and snap.sids.get(n) != local[n])
+        if behind and self._behind_retries < self.BEHIND_MAX_RETRIES:
+            self._behind_retries += 1
+            self.trace.emit("server_behind", call_id=self.call_id, tracks=behind, retry=self._behind_retries)
+
+            async def later():
+                await asyncio.sleep(self.BEHIND_RETRY_S)
+                await self.request_reconcile(Event.TRACK_PUBLISHED, self.trace.now_ms())
+            self.spawn(later())
+        elif not behind:
+            self._behind_retries = 0
 
     async def request_reconcile(self, trigger: Event, t_trigger: float):
         """Merge requests: if a reconcile is already waiting for the lock, it will read the latest
@@ -177,7 +207,11 @@ class CallController:
         """New track or new participant: LiveKit gives it DEFAULT subscriptions. Immediately unsubscribe
         whatever the current phase forbids, using Aria's local view (no ListParticipants round trip),
         then queue a full reconcile. Runs outside the lock; the full reconcile that follows reads the
-        latest phase and corrects anything this did against a phase that just changed."""
+        latest phase and corrects anything this did against a phase that just changed.
+
+        Known limit: this is a race. LiveKit may complete the default subscription to a brand-new
+        track before this unsubscribe lands (human-join tail, measured in analysis.py). A publisher-side
+        allow-list on the human's client would close it; documented in the plan, not built."""
         if self.closed or self.view is None:
             return
         t = self.trace.now_ms()
@@ -224,7 +258,7 @@ class CallController:
 
             hook = (lambda n, listener, p=call.phase: self.fail_hook(p, n, listener)) if self.fail_hook else None
             try:
-                await apply(self.lk, self.room, routing_for(call.phase), self.ids, still_current=still_current,
+                snap = await apply(self.lk, self.room, routing_for(call.phase), self.ids, still_current=still_current,
                             trace=self.trace, call_id=self.call_id, version=call.version, fail_hook=hook)
             except ApplyAborted:
                 continue
@@ -237,10 +271,24 @@ class CallController:
             self.trace.emit("reconcile", call_id=self.call_id, trigger=trigger.value, phase=call.phase.value,
                             version=call.version, attempt=attempt,
                             latency_ms=round(self.trace.now_ms() - t_trigger, 2))
+            self._retry_if_server_behind(snap)
             return
         self.trace.emit("reconcile_gave_up", call_id=self.call_id, trigger=trigger.value)
 
     # ------------------------------------------------------------------ participants
+
+    def human_disconnected(self):
+        """Confirm with the server before cancelling. When Aria's OWN session is rebuilt (full
+        reconnect), her SDK reports every remote participant as disconnected and then connected
+        again; believing that would cancel a good transfer and hang up on the human. A real
+        hang-up is already gone on the server, so this check adds no waiting."""
+        async def check():
+            snap = await snapshot(self.lk, self.room, self.ids)
+            if "priya" in snap.present:
+                self.trace.emit("human_still_present", call_id=self.call_id)
+            else:
+                await self.handle(Event.HUMAN_LEFT)
+        self.spawn(check())
 
     def caller_disconnected(self):
         """A caller drop may be a network blip followed by a rejoin; wait before ending the call."""

@@ -80,13 +80,15 @@ class Aria:
         def _pd(p: rtc.RemoteParticipant):
             self.trace.emit("lk_event", call_id=self.call_id, event="participant_disconnected", identity=p.identity)
             if p.identity == priya:
-                c.spawn(c.handle(Event.HUMAN_LEFT))
+                c.human_disconnected()
             elif p.identity == ravi:
                 c.caller_disconnected()
 
         @room.on("track_published")
         def _tp(pub, p):
-            fast(track=(pub.name, pub.sid))
+            # A (re)published track means a fresh sid with default subscriptions for everyone, and,
+            # if the publisher's session was rebuilt, its own subscriptions were reset too.
+            fast(track=(pub.name, pub.sid), listener=self.ids.role(p.identity))
             ev(Event.TRACK_PUBLISHED, identity=p.identity, track=pub.name, sid=pub.sid)
 
         @room.on("local_track_published")
@@ -94,9 +96,20 @@ class Aria:
             fast(track=(pub.name, pub.sid))
             ev(Event.TRACK_PUBLISHED, identity=self.identity, track=pub.name, sid=pub.sid)
 
+        @room.on("local_track_subscribed")
+        def _lts(track):
+            # Someone just subscribed to one of Aria's tracks (e.g. a default subscription after
+            # a republish). Re-block it at once if the current phase forbids it.
+            pub = next((p for p in room.local_participant.track_publications.values() if p.track is track), None)
+            name, sid = (pub.name, pub.sid) if pub else (track.name, track.sid)
+            self.trace.emit("lk_event", call_id=self.call_id, event="local_track_subscribed", track=name, sid=sid)
+            fast(track=(name, sid))
+
         @room.on("local_track_republished")
-        def _ltr(*args):
-            ev(Event.TRACK_PUBLISHED, identity=self.identity, note="republished")
+        def _ltr(pub, previous_sid):
+            fast(track=(pub.name, pub.sid))
+            ev(Event.TRACK_PUBLISHED, identity=self.identity, track=pub.name, sid=pub.sid,
+               previous_sid=previous_sid, note="republished")
 
         @room.on("reconnected")
         def _rc():
@@ -115,6 +128,9 @@ class Aria:
             e = CONTROL_EVENTS.get(msg.get("type"))
             if e:
                 ev(e, identity=pkt.participant.identity, msg=msg.get("type"))
+                c.spawn(room.local_participant.publish_data(
+                    json.dumps({"type": "ack", "of": msg.get("type")}), reliable=True, topic=CONTROL_TOPIC,
+                    destination_identities=[priya]))
 
     def view(self) -> tuple[set[str], dict[str, str]]:
         """Roles present and track name -> sid, from this participant's own room state."""

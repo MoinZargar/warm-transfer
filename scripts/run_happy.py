@@ -93,6 +93,8 @@ async def main():
         "runs_with_leak": sum(bool(s.get("leaks")) for s in runs),
         "leak_ms": stats(leak_ms),
         "hold_entry_tail_ms": stats([x for s in runs for x in s.get("hold_entry_tail_ms", [])]),
+        "human_join_tail_ms": stats([x for s in runs for x in s.get("human_join_tail_ms", [])]),
+        "runs_with_human_join_tail": sum(bool(s.get("human_join_tail_ms")) for s in runs),
         "max_dead_air_ms": stats([s["max_dead_air_ms"] for s in runs if "max_dead_air_ms" in s]),
         "reconcile_latency_ms": stats([x for s in runs for x in s.get("reconcile_latency_ms", [])]),
         "apply_call_ms": stats([x for s in runs for x in s.get("apply_call_ms", [])]),

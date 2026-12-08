@@ -60,7 +60,7 @@ async def apply(
     call_id: str,
     version: int,
     fail_hook: Callable[[int, str], None] | None = None,
-) -> None:
+) -> RoomSnapshot:
     snap = await snapshot(lk, room, ids)
     trace.emit("snapshot", call_id=call_id, version=version, present=sorted(snap.present), sids=snap.sids)
     stages = plan(routing, snap, ids)
@@ -82,6 +82,7 @@ async def apply(
             gone_ok = [listener for listener in failed if ids.role(listener) not in still_there.present]
             if len(gone_ok) != len(failed):
                 raise ApplyFailed(f"failed for present listener(s): {sorted(set(failed) - set(gone_ok))}")
+    return snap
 
 
 async def update(lk: api.LiveKitAPI, room: str, listener: str, track_sids: list[str], subscribe: bool, *,

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 
 from livekit import api, rtc
@@ -56,12 +57,42 @@ class ToneBot:
         await self.leave("left_for_rejoin")
         await self.join()
 
+    ACK_WAIT_S = 0.3
+    MAX_SENDS = 10
+
     async def send_control(self, msg_type: str):
-        await self.room.local_participant.publish_data(
-            json.dumps({"type": msg_type}), reliable=True, topic=CONTROL_TOPIC,
-            destination_identities=[self.ids.of("aria")],
-        )
-        self.trace.emit("bot", call_id=self.call_id, who=self.role, ev="sent", msg=msg_type)
+        """Send a control message to Aria and re-send until she acks it. A message that arrives
+        before Aria's SDK knows this participant has no known sender and is dropped, so
+        fire-and-forget is not enough (seen in the decline test)."""
+        acked = asyncio.Event()
+
+        def on_data(pkt: rtc.DataPacket):
+            if pkt.topic != CONTROL_TOPIC:
+                return
+            try:
+                msg = json.loads(pkt.data.decode())
+            except ValueError:
+                return
+            if msg.get("type") == "ack" and msg.get("of") == msg_type:
+                acked.set()
+
+        self.room.on("data_received", on_data)
+        try:
+            for n in range(1, self.MAX_SENDS + 1):
+                await self.room.local_participant.publish_data(
+                    json.dumps({"type": msg_type}), reliable=True, topic=CONTROL_TOPIC,
+                    destination_identities=[self.ids.of("aria")],
+                )
+                self.trace.emit("bot", call_id=self.call_id, who=self.role, ev="sent", msg=msg_type, attempt=n)
+                try:
+                    await asyncio.wait_for(acked.wait(), self.ACK_WAIT_S)
+                    self.trace.emit("bot", call_id=self.call_id, who=self.role, ev="acked", msg=msg_type, attempt=n)
+                    return
+                except asyncio.TimeoutError:
+                    continue
+            self.trace.emit("bot", call_id=self.call_id, who=self.role, ev="not_acked", msg=msg_type)
+        finally:
+            self.room.off("data_received", on_data)
 
     async def close(self):
         await self.probe.close()

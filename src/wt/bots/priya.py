@@ -1,4 +1,8 @@
-"""Human (nurse) bot with a scripted behaviour. Started by BotDialer; stands in for a phone call."""
+"""Human (nurse) bot with a scripted behaviour. Started by BotDialer; stands in for a phone call.
+
+Publishes priya-voice with default permissions (anyone may subscribe), like a phone-dialed human.
+Not built: restricting it to Aria until connect (set_track_subscription_permissions) would remove the
+human-join gap; see the plan, "Possible fix for the human-join gap"."""
 
 from __future__ import annotations
 
