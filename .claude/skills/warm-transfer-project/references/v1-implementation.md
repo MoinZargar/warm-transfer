@@ -23,7 +23,7 @@ Pin exact versions when installing (check the latest stable release at install t
 ```yaml
 services:
   livekit:
-    image: livekit/livekit-server:latest   # pin a version tag once Day 1 setup works
+    image: livekit/livekit-server:latest   # pinned to v1.13.11 in the real docker-compose.yml
     command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
     ports:
       - "7880:7880"          # HTTP / WebSocket signalling + server API
@@ -40,7 +40,7 @@ services:
 ```
 
 - Dev-mode credentials: `LIVEKIT_API_KEY=devkey`, `LIVEKIT_API_SECRET=secret`, `LIVEKIT_URL=ws://localhost:7880`.
-- **Day 1, check:** the exact flags or `livekit.yaml` (rtc port range, node IP) that let Python on the Windows host connect through Docker Desktop. Write what worked here.
+- **Checked (see Findings below):** the exact flags or `livekit.yaml` (rtc port range, node IP) that let Python on the Windows host connect through Docker Desktop. Write what worked here.
 - Keep secrets in `.env`, and never commit it.
 
 ## Repo layout (planned)
@@ -213,9 +213,9 @@ One JSON line per thing that happens:
 
 Tests and reports are computed **only** from traces.
 
-## Day 1 findings (2026-12-08)
+## Findings: reset leak and LiveKit API (2026-12-08)
 
-All numbers below come from real runs of `spikes/day1_spike.py`. Main run: `reports/day1/20261208T095836Z.json` (35 trials: 7 reset kinds × 5, 0 errors, 0 timeouts). Diagnostic run: `reports/day1/20261208T100317Z.json` (3 trials of `aria_full_reconnect_sdk`). Machine: Windows 11 (10.0.26200), AMD64 Family 25 Model 80, Python 3.13.17, Docker 29.10.1, livekit-server 1.13.11, `livekit` 1.3.0, `livekit-api` 2.0.1. These are local Docker numbers, not production numbers.
+All numbers below come from real runs of `spikes/reset_leak_spike.py`. Main run: `reports/reset-leak/20261208T095836Z.json` (35 trials: 7 reset kinds × 5, 0 errors, 0 timeouts). Diagnostic run: `reports/reset-leak/20261208T100317Z.json` (3 trials of `aria_full_reconnect_sdk`). Machine: Windows 11 (10.0.26200), AMD64 Family 25 Model 80, Python 3.13.17, Docker 29.10.1, livekit-server 1.13.11, `livekit` 1.3.0, `livekit-api` 2.0.1. These are local Docker numbers, not production numbers.
 
 **Trial setup:** a fresh room per trial. `aria` joins with auto-subscribe off and publishes `aria-voice` (1000 Hz) and `hold-music` (440 Hz). `ravi` joins with auto-subscribe on and publishes `ravi-voice` (300 Hz). The server API then sets "hold" routing: ravi loses `aria-voice` and keeps `hold-music`, and aria gains `ravi-voice`. Then one reset is injected, and **nothing re-applies routing** (no reconciler). The trial watches 4 s of FFT probe output.
 
@@ -273,10 +273,50 @@ What this means for the design:
 ### Tone probe check and one open anomaly
 
 - 300/440/700/1000 Hz with a 20 ms Hann window and FFT zero-padded to 5 Hz bins separate cleanly: 0 crosstalk frames in 26 of the 35 trials, 1 frame in each of 4 resume trials, and the anomaly below in the other 5.
-- **Anomaly (status: uncertain, check on Day 2):** in 3 of 5 `aria_full_reconnect_sdk` trials (and 2 of 3 in the diagnostic), after Aria's tracks are re-published, each of Ravi's two received streams carries **both** 440 Hz and 1000 Hz in about half its frames (for example hold-music 177×440 / 172×1000). Some streams also deliver about 2× the expected frame count (also once in a clean trial). Leak detection does not depend on this, because `track_subscribed` events for the new sids confirm the leak independently of the audio. But dead-air and "who exactly" measurements do. Day 2 to-do:
+- **Anomaly (status: uncertain, check next):** in 3 of 5 `aria_full_reconnect_sdk` trials (and 2 of 3 in the diagnostic), after Aria's tracks are re-published, each of Ravi's two received streams carries **both** 440 Hz and 1000 Hz in about half its frames (for example hold-music 177×440 / 172×1000). Some streams also deliver about 2× the expected frame count (also once in a clean trial). Leak detection does not depend on this, because `track_subscribed` events for the new sids confirm the leak independently of the audio. But dead-air and "who exactly" measurements do. Day 2 to-do:
   - key probe streams by sid and log stream open/close
   - count frames per stream against wall time
   - see whether an old `AudioStream` survives the re-publish
+
+## Findings: happy path and join-time leak (2026-12-08)
+
+Built: `migrations/001_init.sql`, `src/wt/{config,db,phases,tracks,apply,controller,timers,dialer,trace,analysis,harness}.py`, `src/wt/agent/aria.py`, `src/wt/bots/{tone,probe,base,ravi,priya}.py`, `tests/test_phases.py` (11 pure tests, pass), `tests/test_happy_path.py` (integration, pass), `scripts/run_happy.py`.
+
+### Finding: a reconciler that only reacts still leaks when the human joins
+
+- **What happens:** when Priya joins and publishes `priya-voice`, LiveKit auto-subscribes Ravi (auto-subscribe on) to it straight away. This is the same "new track gets default subscriptions" behaviour from Day 1, but it happens on **every** transfer, not only on resets.
+- **Without a fast path** (`FAST_PATH=0`, the reconcile runs only after the event is handled): `reports/happy-path/20261208T102407Z-happy-fp0.json`.
+  - Ravi heard Priya's voice while on hold in **10/10** happy-path runs.
+  - Exposure: p50 286.7 ms, p95 430.2 ms, max 430.2 ms (n=11 intervals; one run had two).
+- **Fix: privacy fast path** (`controller.privacy_fast_path`).
+  - Triggers on `track_published` and `participant_connected`.
+  - It reads the cached phase and Aria's **local** room view (no `ListParticipants` round trip), and unsubscribes the new track or participant from everything the current phase forbids.
+  - It runs outside the lock, then queues a full reconcile. That reconcile reads the latest phase, so a fast path that ran against a phase which just changed gets corrected.
+- **With the fast path** (`FAST_PATH=1`, the default): `reports/happy-path/20261208T102505Z-happy-fp1.json`.
+  - **10/10 pass, 0 leaks.** Ravi was never even subscribed to `priya-voice` before CONNECTED: 0/10 runs had a `track_subscribed` event for it (vs 10/10 without the fast path). So the unsubscribe reached the server before the auto-subscribe completed.
+  - Fast-path duration: p50 21.2 ms, p95 52.9 ms, max 79.4 ms (n=60).
+  - Caveat: this is a race won on a local machine. It is not a guarantee. The reset tests measure it, and the fuzzer stresses it.
+- **Other numbers** (fast path on, 10 runs; local Docker):
+  - Hold-entry tail (Ravi still hears Aria's tone right after TALKING to HOLD): p50 135.0 ms, p95 193.3 ms. This is classified separately from leaks (see `analysis.py`), with a budget of 300 ms.
+  - Max dead air per run: p50 0 ms, max 20 ms (the probe resolution).
+  - Reconcile latency, trigger to last stage: p50 65.0 ms, p95 502.7 ms, max 602.7 ms. The long tail includes waiting for the lock behind other applies; it needs a breakdown with the reset tests.
+  - Single `UpdateSubscriptions` call: p50 5.1 ms, p95 18.7 ms.
+  - Stream anomaly from the reset-leak spike (frame count above 1.5× expected): 0/20 runs. The probe now takes the union of tones across streams, so it is robust to the anomaly either way.
+
+### Changes against the plan above
+
+- **Fast path added** (above), with the `FAST_PATH` env switch (default `1`; `0` only to reproduce the finding).
+- Calls **within** an apply stage run in parallel (`asyncio.gather`). Ordering is kept **between** stages.
+- Reconcile requests **merge**: if one is already waiting for the lock, a new request joins it instead of queueing another full apply.
+- `human_declined` and `human_voicemail` are also accepted in BRIEFING, because a bot "answers" by joining (with SIP, voicemail detection also comes after answer).
+- `transfer_requested` is injected by the test harness calling `controller.handle()` directly, not through a data message. It stands in for the LLM tool call, which in demo mode runs inside Aria's own process. The human's signals (`put_through`, `decline`, `voicemail`) still travel as data messages on `wt.control`.
+- Caller drop: `caller_left` fires only if Ravi is still absent after `CALLER_GRACE_S` (3 s), so a rejoin (case 8a) doesn't end the call.
+- Python >= 3.12 (required by numpy 2.5.5).
+
+How to run:
+- `docker compose up -d`
+- `.venv/Scripts/python -m pytest -q`
+- `.venv/Scripts/python scripts/run_happy.py --n 10 --fast-path 1`
 
 ## Day plan (about 7 working days; adjust with Moin)
 

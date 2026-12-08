@@ -5,7 +5,7 @@ description: Full handoff for the warm-transfer project Moin is building to appl
 
 # Warm-transfer project: handoff
 
-Last updated: 2026-12-08. Status: **Version 1 Day 1 done** (infra up, reset leak reproduced; findings in `references/v1-implementation.md`, "Day 1 findings"). Next step is Day 2.
+Last updated: 2026-12-08. Status: **Version 1 Day 2 done** (happy path end to end; join-time leak found and fixed by the privacy fast path; see the "Findings" sections in `references/v1-implementation.md`). Next step is Day 3.
 
 ## Read in this order
 
