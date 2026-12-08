@@ -1,0 +1,18 @@
+services:
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7880:7880"                     # HTTP / WebSocket signalling + server API
+      - "7881:7881"                     # WebRTC over TCP
+      - "50000-50100:50000-50100/udp"   # WebRTC UDP (matches rtc.port_range_* in livekit.yaml)
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: wt
+      POSTGRES_PASSWORD: wt
+      POSTGRES_DB: wt
+    ports:
+      - "5432:5432"

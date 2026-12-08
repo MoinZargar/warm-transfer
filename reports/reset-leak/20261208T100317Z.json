@@ -1,0 +1,361 @@
+{
+  "started_utc": "2026-12-08T10:03:11.223338+00:00",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.13.17",
+    "docker": "29.10.1",
+    "livekit_server": "livekit-server version 1.13.11"
+  },
+  "params": {
+    "amp": 0.3,
+    "threshold": 0.05,
+    "window_ms": 20,
+    "observe_s": 4.0
+  },
+  "edges": {
+    "unknown_identity": "ServerError: ServerError(code=unavailable, message=no response from servers, status=503)",
+    "unknown_track_sid": "ok (3 ms)",
+    "missing_room": "ServerError: ServerError(code=unavailable, message=no response from servers, status=503)",
+    "empty_track_sids": "ok (3 ms)",
+    "participant_info_fields": [
+      "sid",
+      "identity",
+      "state",
+      "tracks",
+      "metadata",
+      "joined_at",
+      "joined_at_ms",
+      "name",
+      "version",
+      "permission",
+      "region",
+      "is_publisher",
+      "kind",
+      "attributes",
+      "disconnect_reason",
+      "kind_details",
+      "data_tracks",
+      "client_protocol",
+      "capabilities"
+    ]
+  },
+  "trials": [
+    {
+      "reset": "aria_full_reconnect_sdk",
+      "room": "day1-aria_full_reconnect_sdk-a2ffbf",
+      "baseline_ravi_hears_both": true,
+      "sids_before": {
+        "aria/aria-voice": "TR_AMHMFChFbNVZ9j",
+        "aria/hold-music": "TR_AMdigzbu7WfJeX",
+        "ravi/ravi-voice": "TR_AM2pnEFjN2Pu5N"
+      },
+      "api_unsub_ms": 6.177100003696978,
+      "api_sub_aria_ms": 7.321099983528256,
+      "unsub_effect_ms": 63.52830003015697,
+      "selective_ravi_hears_aria_voice": false,
+      "selective_ravi_hears_music": true,
+      "selective_aria_hears_ravi": true,
+      "reset_call_ms": 0.8007999858818948,
+      "leak_ravi_hears_aria_voice": true,
+      "leak_first_ms_after_reset": 565.4885999974795,
+      "leak_still_at_end": true,
+      "ravi_hears_music_at_end": true,
+      "aria_hears_ravi_at_end": false,
+      "sids_after": {
+        "aria/hold-music": "TR_AM67CS6JPBgNhn",
+        "aria/aria-voice": "TR_AMsZ9tNa8A5Sin",
+        "ravi/ravi-voice": "TR_AM2pnEFjN2Pu5N"
+      },
+      "sids_changed": [
+        "aria/aria-voice",
+        "aria/hold-music"
+      ],
+      "frames": {
+        "ravi": 847,
+        "aria": 123
+      },
+      "crosstalk_frames": {
+        "ravi": 344,
+        "aria": 0
+      },
+      "ravi_track_tones_after_reset": {
+        "hold-music": {
+          "frames": 359,
+          "440": 177,
+          "1000": 172
+        },
+        "aria-voice": {
+          "frames": 347,
+          "1000": 172,
+          "440": 172
+        }
+      },
+      "ravi_events": [
+        {
+          "t_ms": 15.1,
+          "ev": "track_unsubscribed",
+          "from": "aria",
+          "track": "hold-music",
+          "sid": "TR_AMdigzbu7WfJeX"
+        },
+        {
+          "t_ms": 16.5,
+          "ev": "track_unsubscribed",
+          "from": "aria",
+          "track": "aria-voice",
+          "sid": "TR_AMHMFChFbNVZ9j"
+        },
+        {
+          "t_ms": 529.3,
+          "ev": "track_subscribed",
+          "from": "aria",
+          "track": "aria-voice",
+          "sid": "TR_AMsZ9tNa8A5Sin"
+        },
+        {
+          "t_ms": 530.0,
+          "ev": "track_subscribed",
+          "from": "aria",
+          "track": "hold-music",
+          "sid": "TR_AM67CS6JPBgNhn"
+        }
+      ],
+      "aria_events": [
+        {
+          "t_ms": -2461.5,
+          "ev": "track_subscribed",
+          "from": "ravi",
+          "track": "ravi-voice",
+          "sid": "TR_AM2pnEFjN2Pu5N"
+        },
+        {
+          "t_ms": 2.0,
+          "ev": "reconnecting"
+        },
+        {
+          "t_ms": 2.7,
+          "ev": "track_unsubscribed",
+          "from": "ravi",
+          "track": "ravi-voice",
+          "sid": "TR_AM2pnEFjN2Pu5N"
+        },
+        {
+          "t_ms": 200.9,
+          "ev": "reconnected"
+        }
+      ],
+      "i": 0
+    },
+    {
+      "reset": "aria_full_reconnect_sdk",
+      "room": "day1-aria_full_reconnect_sdk-87b3ac",
+      "baseline_ravi_hears_both": true,
+      "sids_before": {
+        "aria/hold-music": "TR_AMRTXzkSzTCd9W",
+        "aria/aria-voice": "TR_AMKPsQXg7ivF5C",
+        "ravi/ravi-voice": "TR_AMJsSNdY7DfNXP"
+      },
+      "api_unsub_ms": 3.2060000230558217,
+      "api_sub_aria_ms": 3.276999981608242,
+      "unsub_effect_ms": 51.5286999871023,
+      "selective_ravi_hears_aria_voice": false,
+      "selective_ravi_hears_music": true,
+      "selective_aria_hears_ravi": true,
+      "reset_call_ms": 2.099199977237731,
+      "leak_ravi_hears_aria_voice": true,
+      "leak_first_ms_after_reset": 330.815099994652,
+      "leak_still_at_end": true,
+      "ravi_hears_music_at_end": true,
+      "aria_hears_ravi_at_end": false,
+      "sids_after": {
+        "aria/hold-music": "TR_AM3a6Lch6NRZPb",
+        "aria/aria-voice": "TR_AMxmy5nZ8a8Gun",
+        "ravi/ravi-voice": "TR_AMJsSNdY7DfNXP"
+      },
+      "sids_changed": [
+        "aria/aria-voice",
+        "aria/hold-music"
+      ],
+      "frames": {
+        "ravi": 711,
+        "aria": 122
+      },
+      "crosstalk_frames": {
+        "ravi": 0,
+        "aria": 0
+      },
+      "ravi_track_tones_after_reset": {
+        "hold-music": {
+          "frames": 199,
+          "440": 190
+        },
+        "aria-voice": {
+          "frames": 371,
+          "1000": 368
+        }
+      },
+      "ravi_events": [
+        {
+          "t_ms": 15.1,
+          "ev": "track_unsubscribed",
+          "from": "aria",
+          "track": "hold-music",
+          "sid": "TR_AMRTXzkSzTCd9W"
+        },
+        {
+          "t_ms": 15.9,
+          "ev": "track_unsubscribed",
+          "from": "aria",
+          "track": "aria-voice",
+          "sid": "TR_AMKPsQXg7ivF5C"
+        },
+        {
+          "t_ms": 289.7,
+          "ev": "track_subscribed",
+          "from": "aria",
+          "track": "aria-voice",
+          "sid": "TR_AMxmy5nZ8a8Gun"
+        },
+        {
+          "t_ms": 296.6,
+          "ev": "track_subscribed",
+          "from": "aria",
+          "track": "hold-music",
+          "sid": "TR_AM3a6Lch6NRZPb"
+        }
+      ],
+      "aria_events": [
+        {
+          "t_ms": -2434.1,
+          "ev": "track_subscribed",
+          "from": "ravi",
+          "track": "ravi-voice",
+          "sid": "TR_AMJsSNdY7DfNXP"
+        },
+        {
+          "t_ms": 4.7,
+          "ev": "reconnecting"
+        },
+        {
+          "t_ms": 4.8,
+          "ev": "track_unsubscribed",
+          "from": "ravi",
+          "track": "ravi-voice",
+          "sid": "TR_AMJsSNdY7DfNXP"
+        },
+        {
+          "t_ms": 144.0,
+          "ev": "reconnected"
+        }
+      ],
+      "i": 1
+    },
+    {
+      "reset": "aria_full_reconnect_sdk",
+      "room": "day1-aria_full_reconnect_sdk-b983b8",
+      "baseline_ravi_hears_both": true,
+      "sids_before": {
+        "aria/aria-voice": "TR_AMucr77M9Qt62j",
+        "aria/hold-music": "TR_AMfSfcyKY9qe3Q",
+        "ravi/ravi-voice": "TR_AMPjUqkq3y2wjN"
+      },
+      "api_unsub_ms": 2.6553000207059085,
+      "api_sub_aria_ms": 7.747500028926879,
+      "unsub_effect_ms": 44.11590000381693,
+      "selective_ravi_hears_aria_voice": false,
+      "selective_ravi_hears_music": true,
+      "selective_aria_hears_ravi": true,
+      "reset_call_ms": 0.9487000061199069,
+      "leak_ravi_hears_aria_voice": true,
+      "leak_first_ms_after_reset": 570.3309000236914,
+      "leak_still_at_end": true,
+      "ravi_hears_music_at_end": true,
+      "aria_hears_ravi_at_end": false,
+      "sids_after": {
+        "aria/hold-music": "TR_AMFSunRmovFpo3",
+        "aria/aria-voice": "TR_AMDNrYj2Nbrff3",
+        "ravi/ravi-voice": "TR_AMPjUqkq3y2wjN"
+      },
+      "sids_changed": [
+        "aria/aria-voice",
+        "aria/hold-music"
+      ],
+      "frames": {
+        "ravi": 844,
+        "aria": 121
+      },
+      "crosstalk_frames": {
+        "ravi": 343,
+        "aria": 0
+      },
+      "ravi_track_tones_after_reset": {
+        "hold-music": {
+          "frames": 358,
+          "440": 175,
+          "1000": 172
+        },
+        "aria-voice": {
+          "frames": 345,
+          "1000": 172,
+          "440": 171
+        }
+      },
+      "ravi_events": [
+        {
+          "t_ms": 16.3,
+          "ev": "track_unsubscribed",
+          "from": "aria",
+          "track": "aria-voice",
+          "sid": "TR_AMucr77M9Qt62j"
+        },
+        {
+          "t_ms": 16.5,
+          "ev": "track_unsubscribed",
+          "from": "aria",
+          "track": "hold-music",
+          "sid": "TR_AMfSfcyKY9qe3Q"
+        },
+        {
+          "t_ms": 552.2,
+          "ev": "track_subscribed",
+          "from": "aria",
+          "track": "hold-music",
+          "sid": "TR_AMFSunRmovFpo3"
+        },
+        {
+          "t_ms": 552.7,
+          "ev": "track_subscribed",
+          "from": "aria",
+          "track": "aria-voice",
+          "sid": "TR_AMDNrYj2Nbrff3"
+        }
+      ],
+      "aria_events": [
+        {
+          "t_ms": -2422.8,
+          "ev": "track_subscribed",
+          "from": "ravi",
+          "track": "ravi-voice",
+          "sid": "TR_AMPjUqkq3y2wjN"
+        },
+        {
+          "t_ms": 5.5,
+          "ev": "reconnecting"
+        },
+        {
+          "t_ms": 5.6,
+          "ev": "track_unsubscribed",
+          "from": "ravi",
+          "track": "ravi-voice",
+          "sid": "TR_AMPjUqkq3y2wjN"
+        },
+        {
+          "t_ms": 211.9,
+          "ev": "reconnected"
+        }
+      ],
+      "i": 2
+    }
+  ]
+}
