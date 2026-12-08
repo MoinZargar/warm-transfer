@@ -143,9 +143,12 @@ def dead_air(trace: Trace, call_id: str) -> list[Interval]:
     present = connected(trace, call_id, "ravi")
     samples = []
     for t, hears in ps:
-        if t < first or not any(a <= t < b for a, b in present):
+        if t < first:
             continue
         ph = phase_at(tl, t)
+        if not any(a <= t < b for a, b in present):
+            samples.append((t, False, ph, []))  # Ravi away: ends any run, never counted
+            continue
         samples.append((t, ph is not None and ph != Phase.DONE and not hears, ph, []))
     out = _runs(samples)
     for iv in out:
@@ -228,3 +231,58 @@ def summarize(trace: Trace, call_id: str, *, expect_final: Phase | None = None) 
         "stream_anomalies": [r for r in trace.of("stream_stats", call_id=call_id)
                              if r["expected_frames"] >= 25 and r["frames"] > 1.5 * r["expected_frames"]],
     }
+
+
+# ---------------------------------------------------------------- invariant 4: DB and hearing agree
+
+AGREE_AFTER_MS = 1000.0
+AGREE_WINDOW_MS = 200.0
+_NOISY = {"transition", "reset", "reset_done", "bot", "hangup", "dial"}
+_OWNER = {"ravi-voice": "ravi", "aria-voice": "aria", "hold-music": "aria", "priya-voice": "priya"}
+
+
+def hearing(trace: Trace, call_id: str, listener: str, start: float, end: float) -> set[str]:
+    """Union of tones the listener's probe detected in [start, end]. Audio is the only ground truth:
+    the client SDK does not report server-driven unsubscribes (the track stays 'subscribed' on the
+    client while the audio stops), and the server API cannot report subscriptions."""
+    out: set[str] = set()
+    for t, h in probes(trace, call_id, listener):
+        if start <= t <= end:
+            out |= h
+    return out
+
+
+def agreement(trace: Trace, call_id: str, roles: tuple[str, ...] = ("ravi", "aria", "priya")) -> list[dict]:
+    """Invariant 4. AGREE_AFTER_MS after each reconcile, if nothing else happened in between, every
+    connected listener must hear exactly routing_for(phase), restricted to audible tracks whose owner
+    is connected. Own track excluded (an SDK glitch occasionally echoes it). Returns mismatches:
+    stale or mixed routing that stayed in place."""
+    tl = timeline(trace, call_id)
+    noisy = sorted(r["t_ms"] for r in trace.records if r.get("call_id") == call_id and (
+        r["kind"] in _NOISY or (r["kind"] == "lk_event" and str(r.get("event", "")).startswith("participant"))))
+    present = {role: connected(trace, call_id, role) for role in roles}
+    silent = {r["who"] for r in trace.of("bot", call_id=call_id) if r["ev"] == "joined" and r.get("silent")}
+    last_probe = {role: max((t for t, _ in probes(trace, call_id, role)), default=-1.0) for role in roles}
+    out, seen = [], set()
+    for rec in trace.of("reconcile", call_id=call_id):
+        t = rec["t_ms"] + AGREE_AFTER_MS
+        if any(rec["t_ms"] < n <= t + AGREE_WINDOW_MS for n in noisy):
+            continue
+        if any(last_probe[r] < t + AGREE_WINDOW_MS for r in roles if last_probe[r] >= 0):
+            continue  # check point lies past the recorded data
+        ph = phase_at(tl, t)
+        if ph is None or ph == Phase.DONE or round(t) in seen or phase_at(tl, t + AGREE_WINDOW_MS) != ph:
+            continue
+        seen.add(round(t))
+        routing = routing_for(ph)
+        up = {r for r, iv in present.items() if any(a <= t and t + AGREE_WINDOW_MS < b for a, b in iv)}
+        for role in roles:
+            if role not in up:
+                continue
+            audible = {n for n, o in _OWNER.items() if o in up and o != role and o not in silent}
+            want = set(routing[role]) & audible
+            have = hearing(trace, call_id, role, t, t + AGREE_WINDOW_MS) & audible
+            if have != want:
+                out.append({"t_ms": round(t, 1), "phase": ph.value, "listener": role,
+                            "want": sorted(want), "have": sorted(have)})
+    return out

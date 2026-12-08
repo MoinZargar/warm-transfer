@@ -1,0 +1,7044 @@
+{
+  "started_utc": "2026-12-08T12:47:58.647947+00:00",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.13.17",
+    "docker": "29.10.1",
+    "livekit_server": "livekit-server version 1.13.11"
+  },
+  "config": {
+    "seeds": "1-50",
+    "lock": "both",
+    "periodic_reconcile_s": 60.0,
+    "ring_timeout_s": 3.0,
+    "briefing_deadline_s": 3.0,
+    "fast_path": true
+  },
+  "lock_on": {
+    "n": 50,
+    "verdicts": {
+      "pass": 39,
+      "fail": 11,
+      "uncertain": 0
+    },
+    "runs_with_leak": 0,
+    "runs_with_mismatch": 1,
+    "mismatches": 1,
+    "stuck": 0,
+    "stale_writes": 0,
+    "apply_aborts": 0,
+    "reset_tail_ms": {
+      "n": 16,
+      "p50": 116.3,
+      "p95": 172.0,
+      "max": 208.7
+    },
+    "human_join_tail_ms": {
+      "n": 13,
+      "p50": 67.3,
+      "p95": 88.9,
+      "max": 98.1
+    },
+    "max_dead_air_ms": {
+      "n": 50,
+      "p50": 145.9,
+      "p95": 690.6,
+      "max": 4875.9
+    },
+    "reconcile_latency_ms": {
+      "n": 793,
+      "p50": 61.7,
+      "p95": 506.8,
+      "max": 1788.9
+    },
+    "failing_seeds": [
+      [
+        7,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        18,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        23,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        27,
+        [
+          "dead air over 500.0 ms",
+          "ravi final hearing [] != ['aria-voice']"
+        ]
+      ],
+      [
+        29,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        39,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        40,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        41,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        45,
+        [
+          "1 DB/hearing mismatch(es)"
+        ]
+      ],
+      [
+        47,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        48,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ]
+    ]
+  },
+  "lock_off": {
+    "n": 50,
+    "verdicts": {
+      "pass": 41,
+      "fail": 8,
+      "uncertain": 1
+    },
+    "runs_with_leak": 0,
+    "runs_with_mismatch": 0,
+    "mismatches": 0,
+    "stuck": 0,
+    "stale_writes": 1,
+    "apply_aborts": 170,
+    "reset_tail_ms": {
+      "n": 15,
+      "p50": 124.2,
+      "p95": 204.6,
+      "max": 238.7
+    },
+    "human_join_tail_ms": {
+      "n": 1,
+      "p50": 51.6,
+      "p95": 51.6,
+      "max": 51.6
+    },
+    "max_dead_air_ms": {
+      "n": 49,
+      "p50": 116.0,
+      "p95": 777.5,
+      "max": 4879.4
+    },
+    "reconcile_latency_ms": {
+      "n": 1287,
+      "p50": 94.0,
+      "p95": 493.9,
+      "max": 1904.7
+    },
+    "failing_seeds": [
+      [
+        2,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        3,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        6,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        7,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        23,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        27,
+        [
+          "dead air over 500.0 ms",
+          "ravi final hearing [] != ['aria-voice']"
+        ]
+      ],
+      [
+        28,
+        [
+          "TimeoutError: "
+        ]
+      ],
+      [
+        47,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ],
+      [
+        48,
+        [
+          "dead air over 500.0 ms"
+        ]
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "seed": 1,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.14167357307283499,
+          "burst"
+        ],
+        [
+          0.028157876032270466,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.129830120371516,
+          "aria_resume"
+        ],
+        [
+          0.0006318160053332078,
+          "burst"
+        ],
+        [
+          0.17734603050039116,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2362.31,
+          "end": 2550.96,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice",
+            "priya-voice"
+          ],
+          "dur_ms": 208.7
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        143.2
+      ],
+      "max_dead_air_ms": 369.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        51.94,
+        44.68,
+        21.04,
+        35.71,
+        42.78,
+        71.3,
+        70.24,
+        52.53,
+        43.88,
+        34.35,
+        317.8,
+        493.48,
+        506.3,
+        787.25,
+        406.99,
+        40.91
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz1-lk-c9859013.jsonl"
+    },
+    {
+      "seed": 1,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.14167357307283499,
+          "burst"
+        ],
+        [
+          0.028157876032270466,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.129830120371516,
+          "aria_resume"
+        ],
+        [
+          0.0006318160053332078,
+          "burst"
+        ],
+        [
+          0.17734603050039116,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2232.3,
+          "end": 2372.46,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice",
+            "priya-voice"
+          ],
+          "dur_ms": 160.2
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        130.9
+      ],
+      "max_dead_air_ms": 326.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 3,
+      "reconcile_latency_ms": [
+        113.32,
+        103.32,
+        116.43,
+        95.26,
+        98.95,
+        73.3,
+        70.51,
+        72.1,
+        71.39,
+        50.14,
+        112.4,
+        112.13,
+        118.88,
+        124.69,
+        87.91,
+        69.95,
+        37.61,
+        352.98,
+        409.08,
+        331.98,
+        438.19,
+        213.96,
+        228.69,
+        285.42,
+        308.82,
+        48.26,
+        36.67
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz1-nolk-f90b167b.jsonl"
+    },
+    {
+      "seed": 2,
+      "lock": true,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.220790996720557,
+          "burst"
+        ],
+        [
+          0.0754749892784897,
+          "stale_ring_timeout"
+        ],
+        [
+          0.17436120513360093,
+          "ravi_resume"
+        ],
+        [
+          0.1915414014314081,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        67.3
+      ],
+      "hold_entry_tail_ms": [
+        128.3
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        61.81,
+        57.02,
+        31.89,
+        47.34,
+        59.43,
+        76.19,
+        112.02,
+        88.81,
+        63.65,
+        59.62,
+        472.83,
+        760.11,
+        763.55,
+        49.99,
+        51.91
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz2-lk-16313518.jsonl"
+    },
+    {
+      "seed": 2,
+      "lock": false,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.220790996720557,
+          "burst"
+        ],
+        [
+          0.0754749892784897,
+          "stale_ring_timeout"
+        ],
+        [
+          0.17436120513360093,
+          "ravi_resume"
+        ],
+        [
+          0.1915414014314081,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        180.3
+      ],
+      "max_dead_air_ms": 549.3,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        71.88,
+        105.45,
+        91.32,
+        106.8,
+        85.81,
+        44.28,
+        39.34,
+        48.79,
+        92.02,
+        99.3,
+        103.53,
+        95.56,
+        77.02,
+        49.69,
+        409.89,
+        435.56,
+        436.86,
+        442.87,
+        55.0,
+        63.81
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz2-nolk-3ef18f8b.jsonl"
+    },
+    {
+      "seed": 3,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.18167985904179806,
+          "transfer_requested"
+        ],
+        [
+          1.0976949739523367,
+          "pause"
+        ],
+        [
+          0.29869345065313885,
+          "briefing_done"
+        ],
+        [
+          0.11914037310868827,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.06957660161300148,
+          "burst"
+        ],
+        [
+          0.11698101626616386,
+          "aria_full_reconnect"
+        ],
+        [
+          0.777234681427713,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        134.0
+      ],
+      "max_dead_air_ms": 129.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        54.72,
+        49.59,
+        31.4,
+        51.43,
+        48.94,
+        78.19,
+        61.5,
+        104.58,
+        79.26,
+        63.83,
+        320.96,
+        526.59,
+        836.37,
+        460.61,
+        1788.91,
+        1248.27
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz3-lk-056e92dd.jsonl"
+    },
+    {
+      "seed": 3,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.18167985904179806,
+          "transfer_requested"
+        ],
+        [
+          1.0976949739523367,
+          "pause"
+        ],
+        [
+          0.29869345065313885,
+          "briefing_done"
+        ],
+        [
+          0.11914037310868827,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.06957660161300148,
+          "burst"
+        ],
+        [
+          0.11698101626616386,
+          "aria_full_reconnect"
+        ],
+        [
+          0.777234681427713,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        160.1
+      ],
+      "max_dead_air_ms": 504.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 9,
+      "reconcile_latency_ms": [
+        122.11,
+        96.96,
+        124.69,
+        99.82,
+        108.83,
+        39.45,
+        38.27,
+        43.87,
+        114.06,
+        110.14,
+        126.55,
+        125.85,
+        93.36,
+        73.12,
+        76.92,
+        414.79,
+        418.55,
+        434.2,
+        311.43,
+        325.87,
+        340.46,
+        368.45,
+        1629.42,
+        1734.19,
+        1734.51,
+        1904.69,
+        1728.47,
+        1747.88,
+        1539.67,
+        1508.69
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz3-nolk-5e1ebf7a.jsonl"
+    },
+    {
+      "seed": 4,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.12047730434552245,
+          "ravi_resume"
+        ],
+        [
+          1.6607689975428745,
+          "pause"
+        ],
+        [
+          0.0665784527070953,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        98.1
+      ],
+      "hold_entry_tail_ms": [
+        134.0
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        57.09,
+        58.4,
+        31.21,
+        66.16,
+        65.97,
+        56.19,
+        98.14,
+        67.99,
+        52.66,
+        367.4,
+        570.99,
+        83.31
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz4-lk-a47f7fd2.jsonl"
+    },
+    {
+      "seed": 4,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.12047730434552245,
+          "ravi_resume"
+        ],
+        [
+          1.6607689975428745,
+          "pause"
+        ],
+        [
+          0.0665784527070953,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        156.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        32.66,
+        51.05,
+        36.17,
+        54.45,
+        42.35,
+        47.36,
+        50.12,
+        45.12,
+        61.85,
+        62.1,
+        66.13,
+        65.09,
+        58.16,
+        32.25,
+        30.17,
+        329.9,
+        324.98,
+        353.84,
+        369.35,
+        356.45,
+        70.02
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz4-nolk-467ea3f8.jsonl"
+    },
+    {
+      "seed": 5,
+      "lock": true,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.07471579681852732,
+          "burst"
+        ],
+        [
+          0.033961789395943305,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.11422737511342954,
+          "briefing_done"
+        ],
+        [
+          0.003934256876670661,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.05462269913333362,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        133.9
+      ],
+      "max_dead_air_ms": 130.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        50.66,
+        48.47,
+        20.8,
+        40.38,
+        42.7,
+        34.08,
+        57.21,
+        49.73,
+        33.0,
+        23.52,
+        53.29,
+        23.92,
+        43.63,
+        31.45,
+        46.81,
+        191.84,
+        252.27,
+        111.88
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz5-lk-2d77f787.jsonl"
+    },
+    {
+      "seed": 5,
+      "lock": false,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.07471579681852732,
+          "burst"
+        ],
+        [
+          0.033961789395943305,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.11422737511342954,
+          "briefing_done"
+        ],
+        [
+          0.003934256876670661,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.05462269913333362,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        133.9
+      ],
+      "max_dead_air_ms": 218.1,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 9,
+      "reconcile_latency_ms": [
+        65.9,
+        81.04,
+        73.09,
+        96.84,
+        97.6,
+        53.37,
+        47.74,
+        50.99,
+        64.47,
+        57.8,
+        126.1,
+        126.43,
+        141.96,
+        146.84,
+        95.53,
+        67.61,
+        52.71,
+        52.99,
+        42.2,
+        45.04,
+        95.76,
+        105.5,
+        963.1,
+        677.81,
+        1495.89,
+        1500.44,
+        1516.48,
+        1541.5
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz5-nolk-5308989d.jsonl"
+    },
+    {
+      "seed": 6,
+      "lock": true,
+      "behaviour": "silent",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.19884556886513027,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.09581570052386781,
+          "stale_ring_timeout"
+        ],
+        [
+          0.24057464494878109,
+          "aria_resume"
+        ],
+        [
+          0.27317180902877125,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1651.66,
+          "end": 1789.25,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 157.6
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        143.8
+      ],
+      "max_dead_air_ms": 328.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        57.38,
+        57.52,
+        36.94,
+        49.9,
+        51.82,
+        98.8,
+        76.89,
+        108.23,
+        90.66,
+        63.53,
+        423.18,
+        633.1,
+        33.55,
+        69.91
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz6-lk-60374b49.jsonl"
+    },
+    {
+      "seed": 6,
+      "lock": false,
+      "behaviour": "silent",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.19884556886513027,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.09581570052386781,
+          "stale_ring_timeout"
+        ],
+        [
+          0.24057464494878109,
+          "aria_resume"
+        ],
+        [
+          0.27317180902877125,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        157.3
+      ],
+      "max_dead_air_ms": 540.7,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 6,
+      "reconcile_latency_ms": [
+        67.19,
+        81.24,
+        100.55,
+        104.59,
+        83.33,
+        98.28,
+        111.74,
+        106.5,
+        103.34,
+        111.38,
+        51.16,
+        80.33,
+        78.39,
+        79.91,
+        77.93,
+        69.8,
+        57.02,
+        423.22,
+        602.24,
+        464.9,
+        650.16,
+        493.94,
+        664.48,
+        731.62,
+        745.58,
+        627.75,
+        29.92,
+        79.62
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz6-nolk-00ec43e8.jsonl"
+    },
+    {
+      "seed": 7,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.028239012581904765,
+          "aria_full_reconnect"
+        ],
+        [
+          0.011248697532595464,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        138.8
+      ],
+      "max_dead_air_ms": 580.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        94.17,
+        94.25,
+        44.41,
+        111.04,
+        112.51,
+        114.7,
+        96.68,
+        207.48,
+        127.09,
+        85.28,
+        75.34,
+        135.19,
+        58.16,
+        108.15,
+        36.74,
+        46.21,
+        52.01,
+        91.52,
+        146.56,
+        350.18,
+        639.32,
+        1110.92,
+        69.49
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz7-lk-b461c179.jsonl"
+    },
+    {
+      "seed": 7,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.028239012581904765,
+          "aria_full_reconnect"
+        ],
+        [
+          0.011248697532595464,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        139.2
+      ],
+      "max_dead_air_ms": 567.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        105.73,
+        108.05,
+        87.1,
+        101.15,
+        92.52,
+        47.65,
+        48.91,
+        83.47,
+        97.04,
+        99.29,
+        104.2,
+        85.1,
+        63.5,
+        118.5,
+        88.69,
+        101.13,
+        98.73,
+        95.75,
+        92.56,
+        101.27,
+        145.65,
+        155.07,
+        102.08,
+        31.01,
+        33.3,
+        72.7,
+        34.06,
+        184.03,
+        200.46,
+        87.35
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz7-nolk-43b7336e.jsonl"
+    },
+    {
+      "seed": 8,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.24337921365900755,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.1925605305216321,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1449.31,
+          "end": 1588.62,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 159.3
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        128.7
+      ],
+      "max_dead_air_ms": 157.3,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        52.7,
+        50.25,
+        33.44,
+        51.8,
+        53.95,
+        52.66,
+        96.79,
+        61.24,
+        66.28,
+        58.73,
+        55.7,
+        93.46,
+        205.3,
+        462.15,
+        380.43
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz8-lk-df8d4c64.jsonl"
+    },
+    {
+      "seed": 8,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.24337921365900755,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.1925605305216321,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1704.32,
+          "end": 1923.04,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 238.7
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        168.8
+      ],
+      "max_dead_air_ms": 224.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        75.35,
+        98.56,
+        78.8,
+        85.87,
+        61.3,
+        57.14,
+        63.44,
+        55.11,
+        91.56,
+        104.91,
+        117.86,
+        179.44,
+        82.57,
+        50.3,
+        82.33,
+        89.46,
+        89.45,
+        450.9,
+        461.65,
+        471.28,
+        479.1,
+        495.88,
+        57.72
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz8-nolk-540dba07.jsonl"
+    },
+    {
+      "seed": 9,
+      "lock": true,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.0019305162243369977,
+          "burst"
+        ],
+        [
+          0.10020720263034953,
+          "transfer_requested"
+        ],
+        [
+          1.4901671079510659,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        113.9
+      ],
+      "max_dead_air_ms": 138.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        49.79,
+        46.76,
+        36.93,
+        52.03,
+        44.2,
+        32.42,
+        61.67,
+        48.87,
+        30.34,
+        31.22
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz9-lk-2a38a7b7.jsonl"
+    },
+    {
+      "seed": 9,
+      "lock": false,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.0019305162243369977,
+          "burst"
+        ],
+        [
+          0.10020720263034953,
+          "transfer_requested"
+        ],
+        [
+          1.4901671079510659,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        164.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        96.44,
+        77.17,
+        103.34,
+        90.6,
+        85.35,
+        86.88,
+        88.05,
+        86.45,
+        85.17,
+        87.12,
+        48.53,
+        99.51,
+        97.24,
+        111.48,
+        108.37,
+        102.62,
+        89.77,
+        75.64,
+        62.9
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz9-nolk-efc15f83.jsonl"
+    },
+    {
+      "seed": 10,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.24707666176003362,
+          "aria_resume"
+        ],
+        [
+          0.01032107216269379,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        88.7
+      ],
+      "hold_entry_tail_ms": [
+        151.5
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        53.74,
+        50.92,
+        32.43,
+        45.68,
+        42.11,
+        58.53,
+        97.74,
+        85.29,
+        81.55,
+        61.57,
+        490.99,
+        902.69,
+        1263.5,
+        47.7
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz10-lk-8adefc77.jsonl"
+    },
+    {
+      "seed": 10,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.24707666176003362,
+          "aria_resume"
+        ],
+        [
+          0.01032107216269379,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        135.5
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 3,
+      "reconcile_latency_ms": [
+        79.8,
+        111.67,
+        97.03,
+        121.98,
+        99.27,
+        77.0,
+        87.92,
+        91.18,
+        87.55,
+        55.37,
+        113.01,
+        117.98,
+        121.87,
+        129.03,
+        68.75,
+        83.95,
+        55.44,
+        327.37,
+        338.68,
+        336.71,
+        370.68,
+        417.75,
+        20.98
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz10-nolk-5ca37a82.jsonl"
+    },
+    {
+      "seed": 11,
+      "lock": true,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.056970609392211574,
+          "burst"
+        ],
+        [
+          0.14272897086266287,
+          "burst"
+        ],
+        [
+          0.02823703686876554,
+          "briefing_done"
+        ],
+        [
+          0.16160805257330355,
+          "ravi_resume"
+        ],
+        [
+          0.19033583486500455,
+          "burst"
+        ],
+        [
+          0.28942733433767004,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        160.9
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        49.41,
+        44.81,
+        27.17,
+        47.03,
+        36.92,
+        55.04,
+        55.43,
+        64.65,
+        108.75,
+        71.18,
+        61.7,
+        42.63,
+        43.69
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz11-lk-3a5b1c29.jsonl"
+    },
+    {
+      "seed": 11,
+      "lock": false,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.056970609392211574,
+          "burst"
+        ],
+        [
+          0.14272897086266287,
+          "burst"
+        ],
+        [
+          0.02823703686876554,
+          "briefing_done"
+        ],
+        [
+          0.16160805257330355,
+          "ravi_resume"
+        ],
+        [
+          0.19033583486500455,
+          "burst"
+        ],
+        [
+          0.28942733433767004,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        141.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        75.62,
+        89.32,
+        105.08,
+        107.21,
+        88.82,
+        74.99,
+        78.91,
+        72.36,
+        78.61,
+        57.59,
+        49.37,
+        110.56,
+        107.79,
+        124.38,
+        93.79,
+        75.78,
+        42.28
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz11-nolk-0b9a11cc.jsonl"
+    },
+    {
+      "seed": 12,
+      "lock": true,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.29898666897733767,
+          "ravi_resume"
+        ],
+        [
+          0.20717779591160537,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.1983963257616003,
+          "transfer_requested"
+        ],
+        [
+          0.11029660812527085,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        129.1
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        68.42,
+        73.34,
+        33.24,
+        47.71,
+        56.44,
+        61.81,
+        105.18,
+        83.8,
+        104.77,
+        78.87,
+        54.08,
+        41.47
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz12-lk-7c953508.jsonl"
+    },
+    {
+      "seed": 12,
+      "lock": false,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.29898666897733767,
+          "ravi_resume"
+        ],
+        [
+          0.20717779591160537,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.1983963257616003,
+          "transfer_requested"
+        ],
+        [
+          0.11029660812527085,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        156.9
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        113.87,
+        114.5,
+        89.17,
+        99.89,
+        101.88,
+        34.97,
+        36.62,
+        59.6,
+        99.24,
+        115.0,
+        110.03,
+        119.11,
+        100.71,
+        61.86,
+        37.73,
+        64.64,
+        21.65
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz12-nolk-bd38245b.jsonl"
+    },
+    {
+      "seed": 13,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.1922871501759222,
+          "briefing_done"
+        ],
+        [
+          0.15939442555410546,
+          "ravi_resume"
+        ],
+        [
+          0.00899219385887754,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1652.96,
+          "end": 1748.79,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 115.8
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        88.6,
+        42.6
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        51.79,
+        49.24,
+        30.96,
+        57.67,
+        43.14,
+        44.54,
+        87.71,
+        79.53,
+        114.98,
+        94.41,
+        50.81,
+        67.53,
+        356.37,
+        550.18,
+        138.55
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz13-lk-27a54229.jsonl"
+    },
+    {
+      "seed": 13,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.1922871501759222,
+          "briefing_done"
+        ],
+        [
+          0.15939442555410546,
+          "ravi_resume"
+        ],
+        [
+          0.00899219385887754,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1665.51,
+          "end": 1742.55,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 97.0
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        128.9
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        148.97,
+        149.34,
+        135.65,
+        126.07,
+        131.02,
+        30.38,
+        70.19,
+        81.29,
+        97.7,
+        95.83,
+        49.91,
+        42.79,
+        39.27,
+        73.55,
+        63.94,
+        68.08,
+        394.57,
+        399.95,
+        415.21,
+        98.23
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz13-nolk-7b277012.jsonl"
+    },
+    {
+      "seed": 14,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.22021780924340903,
+          "stale_ring_timeout"
+        ],
+        [
+          0.13998550478570113,
+          "stale_ring_timeout"
+        ],
+        [
+          0.11814288670759626,
+          "burst"
+        ],
+        [
+          0.7479779398407964,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        134.7
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        56.8,
+        55.97,
+        32.68,
+        45.98,
+        41.63,
+        86.47,
+        78.65,
+        114.66,
+        98.04,
+        50.8,
+        301.64,
+        623.83,
+        103.71
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz14-lk-6e792a4f.jsonl"
+    },
+    {
+      "seed": 14,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.22021780924340903,
+          "stale_ring_timeout"
+        ],
+        [
+          0.13998550478570113,
+          "stale_ring_timeout"
+        ],
+        [
+          0.11814288670759626,
+          "burst"
+        ],
+        [
+          0.7479779398407964,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        163.1
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 3,
+      "reconcile_latency_ms": [
+        104.5,
+        106.82,
+        90.87,
+        80.61,
+        91.07,
+        32.32,
+        33.31,
+        38.13,
+        92.11,
+        103.43,
+        104.51,
+        106.26,
+        36.12,
+        30.11,
+        26.4,
+        337.15,
+        361.62,
+        364.05,
+        377.22,
+        62.69
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz14-nolk-a0ebd25f.jsonl"
+    },
+    {
+      "seed": 15,
+      "lock": true,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.005064196262392872,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.20440519932042436,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1531.28,
+          "end": 1560.92,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 49.6
+        },
+        {
+          "start": 1632.07,
+          "end": 1736.08,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 124.0
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        162.2
+      ],
+      "max_dead_air_ms": 382.8,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        50.96,
+        50.65,
+        28.63,
+        47.6,
+        28.02,
+        55.12,
+        73.7,
+        47.35,
+        90.52,
+        92.49,
+        72.21,
+        301.52,
+        451.88,
+        86.94,
+        58.25
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz15-lk-54641dfe.jsonl"
+    },
+    {
+      "seed": 15,
+      "lock": false,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.005064196262392872,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.20440519932042436,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        137.9
+      ],
+      "max_dead_air_ms": 448.1,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        92.66,
+        79.62,
+        96.68,
+        73.73,
+        76.61,
+        61.72,
+        63.22,
+        63.87,
+        62.08,
+        47.62,
+        123.06,
+        121.12,
+        134.35,
+        142.05,
+        99.97,
+        43.69,
+        72.96,
+        159.59,
+        167.47,
+        299.34,
+        306.79,
+        327.71,
+        323.97,
+        334.44,
+        65.46,
+        53.28
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz15-nolk-e3393cc6.jsonl"
+    },
+    {
+      "seed": 16,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.25624098850273896,
+          "aria_resume"
+        ],
+        [
+          0.19049877723104525,
+          "briefing_done"
+        ],
+        [
+          0.24447334781675786,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1828.34,
+          "end": 1976.89,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 168.6
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        102.1
+      ],
+      "max_dead_air_ms": 172.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        43.92,
+        44.64,
+        21.39,
+        32.51,
+        43.36,
+        71.05,
+        66.88,
+        51.47,
+        52.94,
+        27.85,
+        47.24,
+        77.11,
+        202.57,
+        331.4,
+        69.13,
+        27.59
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz16-lk-667a8757.jsonl"
+    },
+    {
+      "seed": 16,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.25624098850273896,
+          "aria_resume"
+        ],
+        [
+          0.19049877723104525,
+          "briefing_done"
+        ],
+        [
+          0.24447334781675786,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2062.82,
+          "end": 2176.66,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 133.8
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        123.0
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        42.16,
+        63.44,
+        67.06,
+        48.81,
+        47.13,
+        52.57,
+        49.43,
+        48.39,
+        99.62,
+        99.16,
+        104.17,
+        98.91,
+        133.03,
+        122.4,
+        86.3,
+        94.08,
+        92.01,
+        92.06,
+        52.66,
+        33.01,
+        82.02,
+        86.98,
+        92.58,
+        95.04,
+        302.35,
+        325.5,
+        325.17,
+        156.34,
+        52.06
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz16-nolk-110bbb7b.jsonl"
+    },
+    {
+      "seed": 17,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.21126596005302378,
+          "burst"
+        ],
+        [
+          0.27524790918887426,
+          "transfer_requested"
+        ],
+        [
+          0.0757151302539666,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        153.7
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        59.02,
+        55.04,
+        29.99,
+        45.28,
+        50.04,
+        92.02,
+        59.08,
+        103.2,
+        64.76,
+        46.72,
+        43.35,
+        160.95,
+        262.87,
+        173.67
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz17-lk-7f5ceb76.jsonl"
+    },
+    {
+      "seed": 17,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.21126596005302378,
+          "burst"
+        ],
+        [
+          0.27524790918887426,
+          "transfer_requested"
+        ],
+        [
+          0.0757151302539666,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        143.8
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 8,
+      "reconcile_latency_ms": [
+        50.35,
+        67.99,
+        70.59,
+        53.64,
+        75.17,
+        78.93,
+        75.34,
+        84.76,
+        50.57,
+        114.97,
+        118.16,
+        121.73,
+        121.78,
+        74.94,
+        71.52,
+        49.5,
+        935.55,
+        936.07,
+        918.31,
+        958.45,
+        940.72,
+        693.14,
+        39.66
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz17-nolk-f3abfcc6.jsonl"
+    },
+    {
+      "seed": 18,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.18845632708229423,
+          "aria_resume"
+        ],
+        [
+          0.13749933441024303,
+          "ravi_rejoin"
+        ],
+        [
+          0.26977007543715853,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        155.7
+      ],
+      "max_dead_air_ms": 1140.5,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        58.2,
+        53.82,
+        31.65,
+        49.48,
+        48.72,
+        78.21,
+        79.58,
+        117.7,
+        64.21,
+        38.17,
+        36.24,
+        57.19,
+        77.31,
+        41.14,
+        77.24,
+        338.6,
+        565.18,
+        41.07,
+        107.26
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz18-lk-dd505917.jsonl"
+    },
+    {
+      "seed": 18,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.18845632708229423,
+          "aria_resume"
+        ],
+        [
+          0.13749933441024303,
+          "ravi_rejoin"
+        ],
+        [
+          0.26977007543715853,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1416.09,
+          "end": 1548.39,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 152.3
+        },
+        {
+          "start": 1860.41,
+          "end": 1989.79,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 149.4
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        125.5
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        51.12,
+        77.83,
+        68.99,
+        83.25,
+        66.15,
+        40.26,
+        45.48,
+        73.38,
+        80.43,
+        66.65,
+        69.99,
+        77.22,
+        77.01,
+        78.73,
+        57.57,
+        43.56,
+        35.0,
+        70.72,
+        64.97,
+        72.81,
+        68.25,
+        65.42,
+        62.12,
+        67.05,
+        63.76,
+        372.45,
+        382.65,
+        370.34,
+        399.68,
+        389.22,
+        33.46,
+        76.71
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz18-nolk-c3ddb8ab.jsonl"
+    },
+    {
+      "seed": 19,
+      "lock": true,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.08680948373237121,
+          "aria_full_reconnect"
+        ],
+        [
+          0.032300348416947997,
+          "ravi_rejoin"
+        ],
+        [
+          0.2503527181766419,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1774.88,
+          "end": 1866.11,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 111.2
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        144.2
+      ],
+      "max_dead_air_ms": 130.4,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        47.06,
+        42.72,
+        19.05,
+        31.72,
+        42.24,
+        74.39,
+        68.48,
+        61.69,
+        58.94,
+        28.65,
+        31.27,
+        47.82,
+        25.5,
+        24.54,
+        18.14,
+        45.28,
+        48.47,
+        79.21,
+        38.54,
+        56.87,
+        80.1,
+        162.54,
+        258.52,
+        110.29
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz19-lk-5029dc64.jsonl"
+    },
+    {
+      "seed": 19,
+      "lock": false,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.08680948373237121,
+          "aria_full_reconnect"
+        ],
+        [
+          0.032300348416947997,
+          "ravi_rejoin"
+        ],
+        [
+          0.2503527181766419,
+          "ravi_rejoin"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1365.45,
+          "end": 1393.02,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 47.6
+        },
+        {
+          "start": 1692.16,
+          "end": 1876.74,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 204.6
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        146.4
+      ],
+      "max_dead_air_ms": 116.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        78.16,
+        78.27,
+        68.72,
+        61.69,
+        64.31,
+        79.96,
+        80.3,
+        80.01,
+        80.22,
+        83.5,
+        41.15,
+        60.29,
+        61.76,
+        68.22,
+        46.64,
+        39.88,
+        31.3,
+        56.46,
+        55.31,
+        61.86,
+        57.44,
+        37.05,
+        40.52,
+        43.94,
+        41.26,
+        42.83,
+        41.75,
+        93.35,
+        121.81,
+        114.94,
+        107.95,
+        119.8,
+        114.57,
+        126.98,
+        91.17,
+        94.27,
+        96.01,
+        93.86,
+        375.11,
+        398.32,
+        418.78,
+        427.99,
+        424.03,
+        310.61
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz19-nolk-9ad04176.jsonl"
+    },
+    {
+      "seed": 20,
+      "lock": true,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.17188220077476654,
+          "burst"
+        ],
+        [
+          0.12202207891755851,
+          "aria_resume"
+        ],
+        [
+          0.1250771754915948,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        101.4
+      ],
+      "max_dead_air_ms": 165.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        42.12,
+        41.26,
+        29.59,
+        50.96,
+        50.14,
+        41.08,
+        67.15,
+        63.83,
+        32.08,
+        94.5,
+        130.28,
+        40.73
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz20-lk-c732298d.jsonl"
+    },
+    {
+      "seed": 20,
+      "lock": false,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.17188220077476654,
+          "burst"
+        ],
+        [
+          0.12202207891755851,
+          "aria_resume"
+        ],
+        [
+          0.1250771754915948,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        148.8
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        75.87,
+        97.62,
+        83.78,
+        80.13,
+        101.68,
+        52.17,
+        51.24,
+        54.12,
+        54.29,
+        38.52,
+        77.61,
+        76.27,
+        81.35,
+        86.87,
+        56.01,
+        30.51,
+        27.16,
+        106.51,
+        111.31,
+        121.69,
+        51.58
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz20-nolk-cdceb61b.jsonl"
+    },
+    {
+      "seed": 21,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          1.106900328944268,
+          "pause"
+        ],
+        [
+          0.6120882038671005,
+          "pause"
+        ],
+        [
+          0.004236404682055139,
+          "transfer_requested"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        144.8
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        51.2,
+        50.52,
+        23.93,
+        41.06,
+        35.01,
+        39.7,
+        66.36,
+        33.95,
+        32.58,
+        30.27,
+        308.47,
+        400.55,
+        69.32
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz21-lk-7c6f7785.jsonl"
+    },
+    {
+      "seed": 21,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          1.106900328944268,
+          "pause"
+        ],
+        [
+          0.6120882038671005,
+          "pause"
+        ],
+        [
+          0.004236404682055139,
+          "transfer_requested"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        189.8
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        67.95,
+        92.86,
+        81.32,
+        95.74,
+        77.4,
+        54.57,
+        59.51,
+        60.78,
+        59.02,
+        58.32,
+        45.15,
+        72.8,
+        77.48,
+        77.5,
+        82.25,
+        51.87,
+        36.38,
+        27.53,
+        296.29,
+        308.36,
+        325.55,
+        52.68
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz21-nolk-ba3af95f.jsonl"
+    },
+    {
+      "seed": 22,
+      "lock": true,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.6132311976948501,
+          "pause"
+        ],
+        [
+          0.23777303223956586,
+          "ravi_rejoin"
+        ],
+        [
+          0.2878455185510098,
+          "ravi_rejoin"
+        ],
+        [
+          0.053740634617405234,
+          "aria_full_reconnect"
+        ],
+        [
+          0.21243449423518448,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.17686674504869987,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2670.87,
+          "end": 2807.47,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice",
+            "priya-voice"
+          ],
+          "dur_ms": 156.6
+        }
+      ],
+      "human_join_tail_ms": [
+        88.9
+      ],
+      "hold_entry_tail_ms": [
+        145.5
+      ],
+      "max_dead_air_ms": 343.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        44.55,
+        42.71,
+        19.94,
+        27.03,
+        38.32,
+        45.69,
+        34.54,
+        60.77,
+        72.33,
+        32.96,
+        32.05,
+        190.85,
+        414.13,
+        212.3,
+        370.82,
+        163.02,
+        321.14,
+        242.26,
+        149.63
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz22-lk-60c0ded6.jsonl"
+    },
+    {
+      "seed": 22,
+      "lock": false,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.6132311976948501,
+          "pause"
+        ],
+        [
+          0.23777303223956586,
+          "ravi_rejoin"
+        ],
+        [
+          0.2878455185510098,
+          "ravi_rejoin"
+        ],
+        [
+          0.053740634617405234,
+          "aria_full_reconnect"
+        ],
+        [
+          0.21243449423518448,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.17686674504869987,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        145.3
+      ],
+      "max_dead_air_ms": 366.5,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 6,
+      "reconcile_latency_ms": [
+        37.76,
+        57.04,
+        60.2,
+        43.36,
+        54.93,
+        60.79,
+        61.31,
+        60.13,
+        41.28,
+        72.51,
+        72.23,
+        77.06,
+        81.9,
+        56.66,
+        36.05,
+        34.72,
+        340.52,
+        340.18,
+        371.94,
+        248.02,
+        245.14,
+        260.59,
+        263.61,
+        248.97,
+        109.47,
+        59.61,
+        59.46,
+        62.66,
+        60.4,
+        48.33,
+        46.97,
+        50.8,
+        37.87,
+        94.47,
+        97.12,
+        180.03,
+        182.78,
+        165.4,
+        820.8,
+        828.85
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz22-nolk-fe1125c4.jsonl"
+    },
+    {
+      "seed": 23,
+      "lock": true,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.15902640303540191,
+          "aria_resume"
+        ],
+        [
+          0.08021458188721589,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.13650988765431493,
+          "aria_full_reconnect"
+        ],
+        [
+          0.29438232491167227,
+          "ravi_resume"
+        ],
+        [
+          0.1537901773177068,
+          "transfer_requested"
+        ],
+        [
+          0.23123228711833327,
+          "stale_ring_timeout"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1395.33,
+          "end": 1481.55,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 106.2
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        167.1
+      ],
+      "max_dead_air_ms": 690.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        48.24,
+        47.25,
+        34.36,
+        48.93,
+        42.07,
+        35.9,
+        70.75,
+        45.13,
+        35.72,
+        32.98,
+        46.37,
+        75.89,
+        266.0,
+        364.86,
+        148.04,
+        800.45,
+        755.28,
+        579.13,
+        450.56,
+        41.49,
+        86.3,
+        225.46,
+        537.85,
+        231.26,
+        131.31
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz23-lk-ebaf55a7.jsonl"
+    },
+    {
+      "seed": 23,
+      "lock": false,
+      "behaviour": "hangup_after_connect",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.15902640303540191,
+          "aria_resume"
+        ],
+        [
+          0.08021458188721589,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.13650988765431493,
+          "aria_full_reconnect"
+        ],
+        [
+          0.29438232491167227,
+          "ravi_resume"
+        ],
+        [
+          0.1537901773177068,
+          "transfer_requested"
+        ],
+        [
+          0.23123228711833327,
+          "stale_ring_timeout"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        123.6
+      ],
+      "max_dead_air_ms": 991.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 24,
+      "reconcile_latency_ms": [
+        34.51,
+        53.37,
+        35.55,
+        41.11,
+        51.61,
+        61.53,
+        58.08,
+        64.75,
+        41.96,
+        40.35,
+        191.27,
+        199.66,
+        208.25,
+        235.97,
+        202.38,
+        232.96,
+        242.41,
+        226.59,
+        55.52,
+        32.57,
+        91.15,
+        91.33,
+        98.92,
+        95.35,
+        336.02,
+        337.08,
+        349.86,
+        374.21,
+        364.99,
+        270.71,
+        284.16,
+        535.84,
+        454.52,
+        569.63,
+        569.59,
+        470.06,
+        1049.73,
+        280.34,
+        1053.07,
+        1044.64,
+        1067.01,
+        1041.53,
+        1054.28,
+        1043.26,
+        392.1,
+        396.55,
+        406.49,
+        416.5,
+        432.61,
+        69.67,
+        64.31
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz23-nolk-7066c4c1.jsonl"
+    },
+    {
+      "seed": 24,
+      "lock": true,
+      "behaviour": "silent",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.2117655778476677,
+          "ravi_resume"
+        ],
+        [
+          1.6708522468891736,
+          "pause"
+        ],
+        [
+          0.13241332650429075,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        177.3
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        49.04,
+        47.08,
+        21.59,
+        33.74,
+        43.79,
+        28.14,
+        42.68,
+        69.87,
+        60.82,
+        49.08,
+        48.5,
+        142.86,
+        217.06,
+        48.97
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz24-lk-e8636d44.jsonl"
+    },
+    {
+      "seed": 24,
+      "lock": false,
+      "behaviour": "silent",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.2117655778476677,
+          "ravi_resume"
+        ],
+        [
+          1.6708522468891736,
+          "pause"
+        ],
+        [
+          0.13241332650429075,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        146.5
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        54.66,
+        78.86,
+        67.33,
+        81.53,
+        67.47,
+        43.52,
+        45.27,
+        44.1,
+        41.04,
+        38.39,
+        76.15,
+        80.34,
+        79.0,
+        83.02,
+        58.16,
+        34.53,
+        27.12,
+        350.04,
+        350.41,
+        367.61,
+        369.9,
+        407.02,
+        72.71
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz24-nolk-869f5fb0.jsonl"
+    },
+    {
+      "seed": 25,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.25741292451241327,
+          "transfer_requested"
+        ],
+        [
+          0.010416012941079533,
+          "burst"
+        ],
+        [
+          0.17655420420757784,
+          "transfer_requested"
+        ],
+        [
+          0.15369571513715866,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1969.83,
+          "end": 2066.12,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice",
+            "priya-voice"
+          ],
+          "dur_ms": 116.3
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        147.7
+      ],
+      "max_dead_air_ms": 171.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        43.22,
+        37.77,
+        19.91,
+        29.27,
+        20.96,
+        41.33,
+        47.0,
+        39.51,
+        76.6,
+        52.95,
+        49.55,
+        35.39,
+        153.03,
+        230.66,
+        251.29,
+        415.5,
+        85.81
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz25-lk-8a5bbfb8.jsonl"
+    },
+    {
+      "seed": 25,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.25741292451241327,
+          "transfer_requested"
+        ],
+        [
+          0.010416012941079533,
+          "burst"
+        ],
+        [
+          0.17655420420757784,
+          "transfer_requested"
+        ],
+        [
+          0.15369571513715866,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2147.05,
+          "end": 2181.54,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice",
+            "priya-voice"
+          ],
+          "dur_ms": 54.5
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        146.6
+      ],
+      "max_dead_air_ms": 277.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        121.66,
+        99.87,
+        100.05,
+        106.91,
+        124.39,
+        80.02,
+        80.53,
+        80.66,
+        79.43,
+        74.3,
+        36.76,
+        78.04,
+        78.82,
+        83.26,
+        84.91,
+        66.01,
+        51.81,
+        414.71,
+        424.6,
+        429.89,
+        437.9,
+        358.25,
+        343.59,
+        375.51,
+        364.56,
+        285.87
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz25-nolk-223d63da.jsonl"
+    },
+    {
+      "seed": 26,
+      "lock": true,
+      "behaviour": "silent",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.23289858017378393,
+          "briefing_done"
+        ],
+        [
+          0.012520884119356911,
+          "burst"
+        ],
+        [
+          0.19063311166226435,
+          "briefing_done"
+        ],
+        [
+          1.977487800800457,
+          "pause"
+        ],
+        [
+          0.23589133029989617,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.34894575203450096,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 3918.73,
+          "end": 3994.54,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 95.8
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        168.6
+      ],
+      "max_dead_air_ms": 145.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        47.4,
+        42.21,
+        26.75,
+        45.6,
+        39.69,
+        31.34,
+        54.38,
+        35.45,
+        37.46,
+        34.61,
+        197.47,
+        381.4,
+        205.6,
+        352.49,
+        80.25
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz26-lk-94540b02.jsonl"
+    },
+    {
+      "seed": 26,
+      "lock": false,
+      "behaviour": "silent",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.23289858017378393,
+          "briefing_done"
+        ],
+        [
+          0.012520884119356911,
+          "burst"
+        ],
+        [
+          0.19063311166226435,
+          "briefing_done"
+        ],
+        [
+          1.977487800800457,
+          "pause"
+        ],
+        [
+          0.23589133029989617,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.34894575203450096,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 3873.81,
+          "end": 3949.16,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 95.3
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        167.4
+      ],
+      "max_dead_air_ms": 208.5,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        57.04,
+        75.88,
+        59.35,
+        68.98,
+        38.49,
+        59.96,
+        64.47,
+        70.59,
+        58.89,
+        56.16,
+        81.03,
+        88.36,
+        88.45,
+        89.66,
+        36.96,
+        35.17,
+        378.9,
+        386.87,
+        404.82,
+        417.59,
+        429.86,
+        269.0,
+        294.22,
+        71.52
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz26-nolk-58f4a298.jsonl"
+    },
+    {
+      "seed": 27,
+      "lock": true,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.09991999548579618,
+          "aria_full_reconnect"
+        ],
+        [
+          0.05500043089949819,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms",
+        "ravi final hearing [] != ['aria-voice']"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        164.9
+      ],
+      "max_dead_air_ms": 4875.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        45.72,
+        37.76,
+        17.76,
+        27.27,
+        33.82,
+        55.49,
+        33.16,
+        64.98,
+        37.27,
+        34.99,
+        34.9,
+        33.69,
+        64.03,
+        22.21,
+        22.6,
+        17.68,
+        18.15,
+        15.76,
+        15.85,
+        15.14,
+        17.56,
+        26.41,
+        41.15,
+        43.26,
+        29.19,
+        29.14,
+        29.08,
+        28.39,
+        18.66,
+        16.64,
+        20.61,
+        20.94,
+        79.21,
+        14.81,
+        17.15,
+        17.0,
+        15.21,
+        17.89,
+        21.09,
+        17.67,
+        14.91,
+        16.8,
+        18.7,
+        50.46
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz27-lk-2e7875a6.jsonl"
+    },
+    {
+      "seed": 27,
+      "lock": false,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.09991999548579618,
+          "aria_full_reconnect"
+        ],
+        [
+          0.05500043089949819,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms",
+        "ravi final hearing [] != ['aria-voice']"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        145.0
+      ],
+      "max_dead_air_ms": 4879.4,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        61.8,
+        86.94,
+        75.76,
+        92.36,
+        75.0,
+        42.85,
+        45.21,
+        44.5,
+        46.88,
+        47.96,
+        76.26,
+        80.93,
+        80.2,
+        80.48,
+        54.34,
+        36.19,
+        23.7,
+        67.42,
+        61.06,
+        62.62,
+        36.57,
+        36.96,
+        32.41,
+        33.06,
+        18.28,
+        16.71,
+        31.44,
+        34.43,
+        56.54,
+        54.94,
+        52.07,
+        52.38,
+        46.61,
+        31.81,
+        17.62,
+        15.15,
+        16.95,
+        18.92,
+        14.7,
+        14.04,
+        19.5,
+        22.36,
+        17.83,
+        14.85,
+        16.49,
+        19.45,
+        17.55,
+        15.78,
+        52.72
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz27-nolk-e5113ddf.jsonl"
+    },
+    {
+      "seed": 28,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.06327648508547798,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.2526791809988292,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.060368377777479026,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        186.3
+      ],
+      "max_dead_air_ms": 393.8,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        42.54,
+        38.21,
+        22.49,
+        35.67,
+        39.64,
+        65.45,
+        37.77,
+        50.39,
+        58.45,
+        32.09,
+        52.23,
+        130.24,
+        209.24,
+        309.93,
+        77.41
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz28-lk-c37cb783.jsonl"
+    },
+    {
+      "seed": 28,
+      "lock": false,
+      "verdict": "uncertain",
+      "reasons": [
+        "TimeoutError: "
+      ]
+    },
+    {
+      "seed": 29,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.9679563336546695,
+          "pause"
+        ],
+        [
+          0.031119806723491072,
+          "ravi_resume"
+        ],
+        [
+          0.24092226851634657,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.09878968950537054,
+          "aria_resume"
+        ],
+        [
+          0.25082401274991095,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.06583425797651561,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        157.7
+      ],
+      "max_dead_air_ms": 514.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        62.29,
+        88.82,
+        36.59,
+        51.12,
+        70.42,
+        123.5,
+        187.99,
+        193.5,
+        220.57,
+        289.97,
+        385.09,
+        662.65,
+        614.74,
+        200.09,
+        410.46,
+        375.63,
+        177.7,
+        397.38
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz29-lk-46ef29c3.jsonl"
+    },
+    {
+      "seed": 29,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.9679563336546695,
+          "pause"
+        ],
+        [
+          0.031119806723491072,
+          "ravi_resume"
+        ],
+        [
+          0.24092226851634657,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.09878968950537054,
+          "aria_resume"
+        ],
+        [
+          0.25082401274991095,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.06583425797651561,
+          "ravi_full_reconnect"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        162.1
+      ],
+      "max_dead_air_ms": 219.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 3,
+      "reconcile_latency_ms": [
+        175.56,
+        180.41,
+        155.13,
+        160.68,
+        177.09,
+        53.3,
+        78.08,
+        93.51,
+        99.2,
+        103.95,
+        71.65,
+        99.17,
+        98.54,
+        107.3,
+        104.65,
+        59.22,
+        28.77,
+        34.41,
+        478.08,
+        518.89,
+        522.83,
+        543.49,
+        285.87,
+        193.25,
+        217.51,
+        175.94,
+        195.59,
+        319.08,
+        313.41,
+        361.5,
+        357.91
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz29-nolk-fc75bca7.jsonl"
+    },
+    {
+      "seed": 30,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.3824091976526159,
+          "pause"
+        ],
+        [
+          0.29664336312111644,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.007755220843803356,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2631.7,
+          "end": 2655.04,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 43.3
+        },
+        {
+          "start": 2706.66,
+          "end": 2706.66,
+          "phase": "BRIEFING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 20.0
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        240.5
+      ],
+      "max_dead_air_ms": 267.7,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        58.68,
+        98.54,
+        46.52,
+        66.87,
+        78.99,
+        119.36,
+        82.28,
+        161.77,
+        306.5,
+        195.39,
+        274.07,
+        409.32,
+        796.67
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz30-lk-c8c0c24d.jsonl"
+    },
+    {
+      "seed": 30,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.3824091976526159,
+          "pause"
+        ],
+        [
+          0.29664336312111644,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.007755220843803356,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 2418.04,
+          "end": 2418.04,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 20.0
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        162.5
+      ],
+      "max_dead_air_ms": 329.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 3,
+      "reconcile_latency_ms": [
+        95.68,
+        65.96,
+        80.54,
+        118.36,
+        87.49,
+        88.77,
+        72.99,
+        77.07,
+        86.25,
+        163.17,
+        184.92,
+        187.54,
+        210.46,
+        172.41,
+        170.7,
+        150.39,
+        669.12,
+        702.79,
+        469.16,
+        492.03,
+        770.74,
+        555.59,
+        808.03,
+        574.53,
+        836.55,
+        673.6
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz30-nolk-628dfd28.jsonl"
+    },
+    {
+      "seed": 31,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.16056364379481006,
+          "ravi_resume"
+        ],
+        [
+          0.04422036628808352,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        81.7
+      ],
+      "hold_entry_tail_ms": [
+        156.8
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        76.22,
+        104.08,
+        50.05,
+        72.3,
+        80.45,
+        103.08,
+        187.27,
+        215.08,
+        224.53,
+        246.65,
+        410.83,
+        667.99,
+        107.5
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz31-lk-2f4a505e.jsonl"
+    },
+    {
+      "seed": 31,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.16056364379481006,
+          "ravi_resume"
+        ],
+        [
+          0.04422036628808352,
+          "briefing_done"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        141.7
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        97.95,
+        75.6,
+        80.19,
+        121.42,
+        91.15,
+        88.56,
+        97.56,
+        94.64,
+        85.77,
+        161.05,
+        174.1,
+        186.8,
+        205.09,
+        162.26,
+        127.83,
+        160.8,
+        449.96,
+        465.09,
+        499.94,
+        512.47,
+        550.89,
+        156.47
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz31-nolk-20bd4163.jsonl"
+    },
+    {
+      "seed": 32,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.030070610325158464,
+          "transfer_requested"
+        ],
+        [
+          0.15683979322888095,
+          "transfer_requested"
+        ],
+        [
+          1.7990602269538538,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        20.0
+      ],
+      "hold_entry_tail_ms": [
+        132.6
+      ],
+      "max_dead_air_ms": 47.5,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        81.01,
+        106.76,
+        41.28,
+        74.5,
+        90.95,
+        182.16,
+        173.01,
+        162.2,
+        234.4,
+        429.84,
+        580.98,
+        139.81
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz32-lk-8c029b06.jsonl"
+    },
+    {
+      "seed": 32,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.030070610325158464,
+          "transfer_requested"
+        ],
+        [
+          0.15683979322888095,
+          "transfer_requested"
+        ],
+        [
+          1.7990602269538538,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        157.8
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        130.09,
+        156.8,
+        157.93,
+        131.21,
+        140.36,
+        123.92,
+        121.33,
+        125.12,
+        132.87,
+        64.47,
+        101.9,
+        107.24,
+        115.25,
+        130.18,
+        125.78,
+        78.73,
+        367.01,
+        396.69,
+        396.46,
+        106.44
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz32-nolk-46a7580e.jsonl"
+    },
+    {
+      "seed": 33,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.2937691852116445,
+          "briefing_done"
+        ],
+        [
+          1.903961667088937,
+          "pause"
+        ],
+        [
+          0.14428952659350802,
+          "aria_full_reconnect"
+        ],
+        [
+          0.09038833695747524,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        142.5
+      ],
+      "max_dead_air_ms": 424.3,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        50.31,
+        42.58,
+        27.7,
+        64.33,
+        67.44,
+        62.6,
+        105.13,
+        69.57,
+        36.28,
+        368.14,
+        557.25,
+        406.49,
+        462.31,
+        181.69
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz33-lk-7bd604b7.jsonl"
+    },
+    {
+      "seed": 33,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.2937691852116445,
+          "briefing_done"
+        ],
+        [
+          1.903961667088937,
+          "pause"
+        ],
+        [
+          0.14428952659350802,
+          "aria_full_reconnect"
+        ],
+        [
+          0.09038833695747524,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        145.0
+      ],
+      "max_dead_air_ms": 431.3,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        91.87,
+        94.81,
+        75.62,
+        72.46,
+        75.01,
+        49.13,
+        44.64,
+        44.7,
+        50.08,
+        100.22,
+        100.71,
+        107.54,
+        112.97,
+        71.67,
+        93.57,
+        56.16,
+        369.69,
+        392.2,
+        420.78,
+        416.46,
+        435.47,
+        357.48,
+        142.54,
+        166.27,
+        100.44,
+        108.99,
+        121.94,
+        113.63,
+        106.52,
+        190.6,
+        191.63,
+        207.13,
+        211.47
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz33-nolk-28a5652b.jsonl"
+    },
+    {
+      "seed": 34,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.264655958240603,
+          "burst"
+        ],
+        [
+          0.1272223590809674,
+          "ravi_resume"
+        ],
+        [
+          0.17521461213755185,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        48.4
+      ],
+      "hold_entry_tail_ms": [
+        136.7
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        48.57,
+        65.4,
+        30.21,
+        43.53,
+        57.08,
+        68.83,
+        108.6,
+        82.63,
+        60.65,
+        52.06,
+        318.47,
+        486.17,
+        123.99
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz34-lk-44c81d3f.jsonl"
+    },
+    {
+      "seed": 34,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.264655958240603,
+          "burst"
+        ],
+        [
+          0.1272223590809674,
+          "ravi_resume"
+        ],
+        [
+          0.17521461213755185,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        51.6
+      ],
+      "hold_entry_tail_ms": [
+        155.9
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        87.44,
+        91.66,
+        80.92,
+        76.19,
+        79.56,
+        73.18,
+        84.75,
+        83.24,
+        89.04,
+        87.71,
+        71.6,
+        79.35,
+        87.09,
+        86.92,
+        88.05,
+        58.01,
+        42.81,
+        414.51,
+        424.05,
+        439.96,
+        442.63,
+        444.73,
+        104.96
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz34-nolk-0d9d5ed6.jsonl"
+    },
+    {
+      "seed": 35,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.1700220087062074,
+          "ravi_rejoin"
+        ],
+        [
+          0.19586931101967797,
+          "stale_ring_timeout"
+        ],
+        [
+          0.27583462577752016,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1491.46,
+          "end": 1569.71,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 98.2
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        153.8
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        55.73,
+        57.09,
+        38.35,
+        52.04,
+        46.05,
+        60.58,
+        102.92,
+        88.57,
+        55.39,
+        38.87,
+        197.62,
+        400.36,
+        414.63,
+        609.85,
+        225.54
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz35-lk-2e863716.jsonl"
+    },
+    {
+      "seed": 35,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.1700220087062074,
+          "ravi_rejoin"
+        ],
+        [
+          0.19586931101967797,
+          "stale_ring_timeout"
+        ],
+        [
+          0.27583462577752016,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1516.39,
+          "end": 1620.58,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 124.2
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        146.2
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 1,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        68.93,
+        88.5,
+        91.62,
+        72.84,
+        70.47,
+        72.97,
+        71.73,
+        73.92,
+        60.74,
+        135.07,
+        142.52,
+        143.44,
+        152.13,
+        93.04,
+        78.14,
+        75.38,
+        220.17,
+        242.02,
+        325.06,
+        335.25,
+        419.13,
+        321.17
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz35-nolk-7dc75f25.jsonl"
+    },
+    {
+      "seed": 36,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.07429279372710283,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.10935412547012006,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1355.45,
+          "end": 1507.45,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 172.0
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        156.8
+      ],
+      "max_dead_air_ms": 209.5,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        45.94,
+        69.3,
+        30.53,
+        38.96,
+        49.85,
+        53.8,
+        105.73,
+        65.51,
+        76.17,
+        73.52,
+        237.42,
+        467.25,
+        670.11,
+        81.6
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz36-lk-46c6b5ef.jsonl"
+    },
+    {
+      "seed": 36,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.07429279372710283,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.10935412547012006,
+          "stale_briefing_deadline"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1340.65,
+          "end": 1467.95,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 147.3
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        173.3
+      ],
+      "max_dead_air_ms": 208.4,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        65.16,
+        39.38,
+        53.54,
+        82.36,
+        58.06,
+        70.66,
+        66.1,
+        68.5,
+        53.76,
+        112.8,
+        113.76,
+        121.03,
+        125.64,
+        95.41,
+        70.43,
+        57.94,
+        413.17,
+        421.26,
+        437.03,
+        467.32,
+        471.39,
+        476.53,
+        82.19
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz36-nolk-58ba7f3e.jsonl"
+    },
+    {
+      "seed": 37,
+      "lock": true,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.2947524652248992,
+          "ravi_resume"
+        ],
+        [
+          0.2775812284169484,
+          "stale_ring_timeout"
+        ],
+        [
+          1.0194893334403012,
+          "pause"
+        ],
+        [
+          0.02730825039693776,
+          "ravi_resume"
+        ],
+        [
+          0.2885859826930067,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        83.5
+      ],
+      "hold_entry_tail_ms": [
+        131.0
+      ],
+      "max_dead_air_ms": 124.1,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        50.74,
+        64.38,
+        40.64,
+        92.26,
+        117.39,
+        85.4,
+        90.8,
+        65.29,
+        346.31,
+        568.64,
+        279.03
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz37-lk-5ba8d593.jsonl"
+    },
+    {
+      "seed": 37,
+      "lock": false,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.2947524652248992,
+          "ravi_resume"
+        ],
+        [
+          0.2775812284169484,
+          "stale_ring_timeout"
+        ],
+        [
+          1.0194893334403012,
+          "pause"
+        ],
+        [
+          0.02730825039693776,
+          "ravi_resume"
+        ],
+        [
+          0.2885859826930067,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        102.4
+      ],
+      "max_dead_air_ms": 43.1,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        90.19,
+        113.54,
+        118.18,
+        94.48,
+        98.77,
+        81.47,
+        98.92,
+        98.89,
+        164.38,
+        193.16,
+        194.87,
+        205.45,
+        203.85,
+        51.07,
+        38.02,
+        41.95,
+        345.22,
+        344.95,
+        366.44,
+        368.52,
+        370.44,
+        362.76
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz37-nolk-ddd7b437.jsonl"
+    },
+    {
+      "seed": 38,
+      "lock": true,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.013104244190535807,
+          "stale_ring_timeout"
+        ],
+        [
+          0.0984115926927998,
+          "stale_ring_timeout"
+        ],
+        [
+          0.14191519839407055,
+          "stale_ring_timeout"
+        ],
+        [
+          1.2908304041717757,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        155.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        47.38,
+        62.1,
+        28.41,
+        72.32,
+        60.2,
+        58.94,
+        92.56,
+        56.41,
+        45.16,
+        35.74,
+        303.12,
+        515.64,
+        290.15
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz38-lk-9ec3c160.jsonl"
+    },
+    {
+      "seed": 38,
+      "lock": false,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.013104244190535807,
+          "stale_ring_timeout"
+        ],
+        [
+          0.0984115926927998,
+          "stale_ring_timeout"
+        ],
+        [
+          0.14191519839407055,
+          "stale_ring_timeout"
+        ],
+        [
+          1.2908304041717757,
+          "pause"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        108.7
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        99.56,
+        101.13,
+        78.52,
+        74.04,
+        76.07,
+        71.59,
+        70.74,
+        73.28,
+        75.38,
+        49.47,
+        53.84,
+        116.05,
+        128.68,
+        129.24,
+        134.52,
+        107.81,
+        63.16,
+        312.56,
+        340.61,
+        345.16,
+        171.95
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz38-nolk-fef76db5.jsonl"
+    },
+    {
+      "seed": 39,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.001597645832175243,
+          "aria_full_reconnect"
+        ],
+        [
+          0.2030128539117257,
+          "burst"
+        ],
+        [
+          0.08820140512614238,
+          "transfer_requested"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        171.3
+      ],
+      "max_dead_air_ms": 501.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        53.05,
+        52.97,
+        24.34,
+        47.19,
+        48.54,
+        41.72,
+        71.98,
+        73.83,
+        58.24,
+        68.81,
+        93.83,
+        53.02,
+        76.78,
+        41.82,
+        32.75,
+        32.68,
+        37.7,
+        35.04,
+        259.96,
+        466.52,
+        676.57,
+        110.02
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz39-lk-ba84446b.jsonl"
+    },
+    {
+      "seed": 39,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.001597645832175243,
+          "aria_full_reconnect"
+        ],
+        [
+          0.2030128539117257,
+          "burst"
+        ],
+        [
+          0.08820140512614238,
+          "transfer_requested"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        146.2
+      ],
+      "max_dead_air_ms": 440.8,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        102.29,
+        82.32,
+        107.74,
+        91.87,
+        87.5,
+        69.25,
+        71.87,
+        72.94,
+        59.3,
+        84.88,
+        90.84,
+        99.0,
+        100.14,
+        96.6,
+        75.45,
+        117.59,
+        115.65,
+        127.07,
+        140.36,
+        136.03,
+        103.9,
+        115.65,
+        160.0,
+        110.87,
+        119.59,
+        120.35,
+        107.81,
+        109.61,
+        114.97,
+        107.51,
+        105.68,
+        216.45,
+        341.39,
+        361.47,
+        383.52,
+        83.75
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz39-nolk-71513edf.jsonl"
+    },
+    {
+      "seed": 40,
+      "lock": true,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.03851171082707276,
+          "briefing_done"
+        ],
+        [
+          0.24566230780325535,
+          "aria_resume"
+        ],
+        [
+          0.017792680802790995,
+          "briefing_done"
+        ],
+        [
+          0.25496964446153897,
+          "aria_resume"
+        ],
+        [
+          0.7924384147282308,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        146.3
+      ],
+      "max_dead_air_ms": 520.1,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        40.65,
+        55.18,
+        20.29,
+        32.01,
+        55.72,
+        62.7,
+        55.74,
+        94.27,
+        38.1,
+        36.32,
+        36.26,
+        64.95,
+        85.21
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz40-lk-9fdcf755.jsonl"
+    },
+    {
+      "seed": 40,
+      "lock": false,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.03851171082707276,
+          "briefing_done"
+        ],
+        [
+          0.24566230780325535,
+          "aria_resume"
+        ],
+        [
+          0.017792680802790995,
+          "briefing_done"
+        ],
+        [
+          0.25496964446153897,
+          "aria_resume"
+        ],
+        [
+          0.7924384147282308,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        175.0
+      ],
+      "max_dead_air_ms": 464.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        45.97,
+        80.74,
+        81.93,
+        62.86,
+        69.43,
+        108.04,
+        110.93,
+        118.45,
+        88.74,
+        88.67,
+        91.49,
+        98.55,
+        76.1,
+        44.13,
+        44.2,
+        56.74,
+        70.89
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz40-nolk-41870cf9.jsonl"
+    },
+    {
+      "seed": 41,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.08503732581375421,
+          "burst"
+        ],
+        [
+          0.0027984621700858137,
+          "aria_full_reconnect"
+        ],
+        [
+          0.13181835327030225,
+          "ravi_resume"
+        ],
+        [
+          0.2939912834536351,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.19639656027675448,
+          "ravi_rejoin"
+        ],
+        [
+          0.03594561692546522,
+          "transfer_requested"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        129.6
+      ],
+      "max_dead_air_ms": 537.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        49.77,
+        69.92,
+        30.55,
+        32.63,
+        69.45,
+        92.24,
+        73.73,
+        128.54,
+        101.47,
+        63.31,
+        69.86,
+        135.86,
+        54.4,
+        91.97,
+        49.11,
+        42.12,
+        56.11,
+        100.76,
+        124.77,
+        301.82,
+        546.37,
+        125.5,
+        155.11,
+        305.21,
+        199.87,
+        407.59
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz41-lk-7d534b45.jsonl"
+    },
+    {
+      "seed": 41,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.08503732581375421,
+          "burst"
+        ],
+        [
+          0.0027984621700858137,
+          "aria_full_reconnect"
+        ],
+        [
+          0.13181835327030225,
+          "ravi_resume"
+        ],
+        [
+          0.2939912834536351,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.19639656027675448,
+          "ravi_rejoin"
+        ],
+        [
+          0.03594561692546522,
+          "transfer_requested"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1575.19,
+          "end": 1606.87,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 51.7
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        125.0
+      ],
+      "max_dead_air_ms": 217.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        107.3,
+        107.15,
+        87.55,
+        81.5,
+        87.12,
+        59.74,
+        58.26,
+        58.04,
+        58.18,
+        65.5,
+        62.97,
+        134.32,
+        143.87,
+        135.7,
+        152.94,
+        90.67,
+        47.27,
+        124.7,
+        136.5,
+        153.94,
+        125.93,
+        138.2,
+        158.55,
+        185.43,
+        196.12,
+        209.6,
+        221.7,
+        234.56,
+        324.12,
+        255.1,
+        293.88,
+        506.53,
+        506.6,
+        519.62,
+        528.92,
+        537.77,
+        124.1,
+        149.54,
+        162.2,
+        245.5,
+        274.72
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz41-nolk-d69e0881.jsonl"
+    },
+    {
+      "seed": 42,
+      "lock": true,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.20300984622687337,
+          "ravi_resume"
+        ],
+        [
+          0.026081649788824844,
+          "burst"
+        ],
+        [
+          0.028108571958477734,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        124.8
+      ],
+      "max_dead_air_ms": 228.4,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        50.69,
+        48.18,
+        32.84,
+        77.04,
+        70.13,
+        71.0,
+        131.37,
+        66.96,
+        56.63,
+        349.24,
+        567.05,
+        97.54
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz42-lk-7e1a14da.jsonl"
+    },
+    {
+      "seed": 42,
+      "lock": false,
+      "behaviour": "voicemail",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.20300984622687337,
+          "ravi_resume"
+        ],
+        [
+          0.026081649788824844,
+          "burst"
+        ],
+        [
+          0.028108571958477734,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        153.1
+      ],
+      "max_dead_air_ms": 0.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        34.21,
+        34.9,
+        25.11,
+        27.95,
+        73.81,
+        74.28,
+        133.04,
+        132.19,
+        73.91,
+        103.87,
+        106.93,
+        121.32,
+        128.06,
+        76.58,
+        43.73,
+        31.51,
+        334.02,
+        346.36,
+        405.06,
+        366.6
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz42-nolk-71c55dd8.jsonl"
+    },
+    {
+      "seed": 43,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.18269650120844788,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.18735296991233963,
+          "stale_ring_timeout"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        47.5
+      ],
+      "hold_entry_tail_ms": [
+        157.8
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        57.79,
+        54.93,
+        49.06,
+        71.44,
+        66.65,
+        52.19,
+        95.36,
+        88.2,
+        73.98,
+        48.36,
+        361.22,
+        558.5,
+        83.53
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz43-lk-caecfbad.jsonl"
+    },
+    {
+      "seed": 43,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.18269650120844788,
+          "stale_briefing_deadline"
+        ],
+        [
+          0.18735296991233963,
+          "stale_ring_timeout"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        102.0
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 3,
+      "reconcile_latency_ms": [
+        63.36,
+        63.46,
+        89.98,
+        71.34,
+        59.9,
+        57.41,
+        53.14,
+        68.55,
+        64.88,
+        73.54,
+        71.1,
+        40.05,
+        39.11,
+        37.08,
+        426.9,
+        433.5,
+        463.0,
+        468.65,
+        502.42,
+        57.61
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz43-nolk-2996459b.jsonl"
+    },
+    {
+      "seed": 44,
+      "lock": true,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.06740593340244261,
+          "ravi_resume"
+        ],
+        [
+          0.04700710052500915,
+          "transfer_requested"
+        ],
+        [
+          0.20805307842943144,
+          "stale_ring_timeout"
+        ],
+        [
+          0.22982877572918597,
+          "aria_resume"
+        ],
+        [
+          0.02206602917348047,
+          "stale_ring_timeout"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        150.0
+      ],
+      "max_dead_air_ms": 66.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        52.91,
+        44.08,
+        37.58,
+        107.44,
+        79.19,
+        72.21,
+        89.26,
+        70.61,
+        39.66,
+        58.19,
+        23.59
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz44-lk-8034921f.jsonl"
+    },
+    {
+      "seed": 44,
+      "lock": false,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.06740593340244261,
+          "ravi_resume"
+        ],
+        [
+          0.04700710052500915,
+          "transfer_requested"
+        ],
+        [
+          0.20805307842943144,
+          "stale_ring_timeout"
+        ],
+        [
+          0.22982877572918597,
+          "aria_resume"
+        ],
+        [
+          0.02206602917348047,
+          "stale_ring_timeout"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        132.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        105.56,
+        98.83,
+        112.84,
+        94.73,
+        97.78,
+        61.93,
+        66.77,
+        69.77,
+        68.33,
+        65.9,
+        91.27,
+        88.88,
+        101.99,
+        100.71,
+        88.19,
+        80.84,
+        59.98,
+        49.97,
+        22.28
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz44-nolk-f680dbd4.jsonl"
+    },
+    {
+      "seed": 45,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.14527677523576402,
+          "ravi_resume"
+        ],
+        [
+          0.28690079371118143,
+          "ravi_resume"
+        ],
+        [
+          0.1947912209535145,
+          "burst"
+        ],
+        [
+          0.019989896122391115,
+          "burst"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "1 DB/hearing mismatch(es)"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        82.7
+      ],
+      "hold_entry_tail_ms": [
+        127.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [
+        {
+          "t_ms": 5798.1,
+          "phase": "CONNECTED",
+          "listener": "priya",
+          "want": [
+            "ravi-voice"
+          ],
+          "have": []
+        }
+      ],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        60.34,
+        63.45,
+        33.98,
+        73.65,
+        71.57,
+        62.29,
+        120.32,
+        105.94,
+        47.86,
+        364.05,
+        631.78,
+        487.62
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz45-lk-c4911106.jsonl"
+    },
+    {
+      "seed": 45,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.14527677523576402,
+          "ravi_resume"
+        ],
+        [
+          0.28690079371118143,
+          "ravi_resume"
+        ],
+        [
+          0.1947912209535145,
+          "burst"
+        ],
+        [
+          0.019989896122391115,
+          "burst"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        168.5
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        44.22,
+        46.31,
+        35.25,
+        35.86,
+        37.14,
+        50.49,
+        54.93,
+        98.54,
+        106.87,
+        179.12,
+        202.97,
+        228.34,
+        240.29,
+        68.51,
+        40.38,
+        562.4,
+        597.48,
+        389.36,
+        426.34,
+        711.89,
+        130.25
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz45-nolk-cb0fe76b.jsonl"
+    },
+    {
+      "seed": 46,
+      "lock": true,
+      "behaviour": "hangup_during_briefing",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.06856176100938019,
+          "burst"
+        ],
+        [
+          0.009117150460802758,
+          "transfer_requested"
+        ],
+        [
+          0.18964837526923123,
+          "burst"
+        ],
+        [
+          0.040617353950439396,
+          "ravi_resume"
+        ],
+        [
+          1.1972078856856627,
+          "pause"
+        ],
+        [
+          1.8886828548934278,
+          "pause"
+        ],
+        [
+          0.974363891074215,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        44.7
+      ],
+      "hold_entry_tail_ms": [
+        155.2
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        58.71,
+        83.77,
+        39.42,
+        64.55,
+        91.32,
+        90.92,
+        184.75,
+        111.15,
+        58.44,
+        72.68,
+        401.78,
+        704.19,
+        55.74
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz46-lk-3d28f894.jsonl"
+    },
+    {
+      "seed": 46,
+      "lock": false,
+      "behaviour": "hangup_during_briefing",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.06856176100938019,
+          "burst"
+        ],
+        [
+          0.009117150460802758,
+          "transfer_requested"
+        ],
+        [
+          0.18964837526923123,
+          "burst"
+        ],
+        [
+          0.040617353950439396,
+          "ravi_resume"
+        ],
+        [
+          1.1972078856856627,
+          "pause"
+        ],
+        [
+          1.8886828548934278,
+          "pause"
+        ],
+        [
+          0.974363891074215,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        160.6
+      ],
+      "max_dead_air_ms": 20.0,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        137.38,
+        138.5,
+        126.27,
+        113.0,
+        117.98,
+        105.07,
+        102.88,
+        103.65,
+        112.68,
+        116.9,
+        127.85,
+        150.49,
+        151.07,
+        191.23,
+        190.68,
+        451.11,
+        504.03,
+        519.08,
+        111.84
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz46-nolk-f4a58898.jsonl"
+    },
+    {
+      "seed": 47,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.11772462043664154,
+          "aria_resume"
+        ],
+        [
+          0.1975880429677513,
+          "aria_resume"
+        ],
+        [
+          0.3010650608574693,
+          "pause"
+        ],
+        [
+          1.6468159371513107,
+          "pause"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        53.8
+      ],
+      "hold_entry_tail_ms": [
+        116.4,
+        20.0
+      ],
+      "max_dead_air_ms": 636.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        56.99,
+        85.53,
+        53.94,
+        61.7,
+        108.5,
+        70.33,
+        114.93,
+        219.79,
+        163.02,
+        126.55,
+        391.6,
+        642.21,
+        231.41,
+        136.7,
+        32.67
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz47-lk-e6de4853.jsonl"
+    },
+    {
+      "seed": 47,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.11772462043664154,
+          "aria_resume"
+        ],
+        [
+          0.1975880429677513,
+          "aria_resume"
+        ],
+        [
+          0.3010650608574693,
+          "pause"
+        ],
+        [
+          1.6468159371513107,
+          "pause"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        176.8
+      ],
+      "max_dead_air_ms": 777.5,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        74.65,
+        86.21,
+        102.09,
+        111.44,
+        93.62,
+        55.99,
+        59.82,
+        56.43,
+        61.18,
+        54.46,
+        119.58,
+        123.83,
+        121.02,
+        129.79,
+        103.2,
+        92.87,
+        73.21,
+        372.21,
+        365.98,
+        388.96,
+        442.09,
+        454.32,
+        172.79,
+        93.52,
+        46.17
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz47-nolk-1d473423.jsonl"
+    },
+    {
+      "seed": 48,
+      "lock": true,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.04969246422046827,
+          "aria_resume"
+        ],
+        [
+          1.7851342679375424,
+          "pause"
+        ],
+        [
+          0.06541480368881537,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.14153650228031983,
+          "briefing_done"
+        ],
+        [
+          0.019051545409403115,
+          "aria_resume"
+        ],
+        [
+          0.28519956423827564,
+          "briefing_done"
+        ],
+        [
+          0.5481377861779373,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [
+        47.0
+      ],
+      "hold_entry_tail_ms": [
+        171.5
+      ],
+      "max_dead_air_ms": 618.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        49.66,
+        49.43,
+        35.71,
+        43.94,
+        61.54,
+        48.73,
+        58.32,
+        94.54,
+        85.44,
+        49.92,
+        408.73,
+        662.22,
+        506.81,
+        294.92,
+        357.8,
+        195.19,
+        316.89
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz48-lk-dd95cb0d.jsonl"
+    },
+    {
+      "seed": 48,
+      "lock": false,
+      "behaviour": "decline",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.04969246422046827,
+          "aria_resume"
+        ],
+        [
+          1.7851342679375424,
+          "pause"
+        ],
+        [
+          0.06541480368881537,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.14153650228031983,
+          "briefing_done"
+        ],
+        [
+          0.019051545409403115,
+          "aria_resume"
+        ],
+        [
+          0.28519956423827564,
+          "briefing_done"
+        ],
+        [
+          0.5481377861779373,
+          "caller_leaves"
+        ]
+      ],
+      "verdict": "fail",
+      "reasons": [
+        "dead air over 500.0 ms"
+      ],
+      "final_phase": "DONE",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        153.6
+      ],
+      "max_dead_air_ms": 587.9,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 4,
+      "reconcile_latency_ms": [
+        59.02,
+        83.95,
+        62.85,
+        71.25,
+        91.81,
+        98.5,
+        102.44,
+        127.68,
+        67.33,
+        120.48,
+        121.59,
+        133.01,
+        142.44,
+        74.06,
+        73.34,
+        59.46,
+        324.65,
+        338.75,
+        367.83,
+        367.43,
+        403.58,
+        342.0,
+        212.7,
+        222.85,
+        182.86,
+        200.97,
+        188.55,
+        190.9,
+        216.85,
+        219.13
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz48-nolk-66ef4b5b.jsonl"
+    },
+    {
+      "seed": 49,
+      "lock": true,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.20395841012479546,
+          "transfer_requested"
+        ],
+        [
+          0.0827782500259945,
+          "burst"
+        ],
+        [
+          0.1891331155883485,
+          "transfer_requested"
+        ],
+        [
+          0.17200700053093246,
+          "stale_ring_timeout"
+        ],
+        [
+          0.21794100732651647,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.09796409407062648,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        131.1
+      ],
+      "max_dead_air_ms": 365.3,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        52.65,
+        44.36,
+        33.71,
+        49.04,
+        44.6,
+        64.72,
+        54.33,
+        88.02,
+        95.99,
+        85.57,
+        49.09,
+        159.35,
+        378.74,
+        603.65,
+        615.15,
+        76.46,
+        44.36
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz49-lk-6c07b9d3.jsonl"
+    },
+    {
+      "seed": 49,
+      "lock": false,
+      "behaviour": "answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.20395841012479546,
+          "transfer_requested"
+        ],
+        [
+          0.0827782500259945,
+          "burst"
+        ],
+        [
+          0.1891331155883485,
+          "transfer_requested"
+        ],
+        [
+          0.17200700053093246,
+          "stale_ring_timeout"
+        ],
+        [
+          0.21794100732651647,
+          "ravi_full_reconnect"
+        ],
+        [
+          0.09796409407062648,
+          "aria_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "CONNECTED",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        152.7
+      ],
+      "max_dead_air_ms": 232.2,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 2,
+      "reconcile_latency_ms": [
+        62.79,
+        94.04,
+        76.8,
+        76.67,
+        106.55,
+        75.87,
+        85.8,
+        84.49,
+        87.81,
+        57.93,
+        109.55,
+        112.35,
+        123.56,
+        133.29,
+        91.35,
+        79.81,
+        48.0,
+        355.67,
+        355.84,
+        451.77,
+        241.72,
+        273.88,
+        269.43,
+        304.06,
+        93.05,
+        36.03
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz49-nolk-5e654876.jsonl"
+    },
+    {
+      "seed": 50,
+      "lock": true,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.02555641950329902,
+          "stale_ring_timeout"
+        ],
+        [
+          0.025572395168882277,
+          "aria_full_reconnect"
+        ],
+        [
+          0.2939168557841732,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        135.0
+      ],
+      "max_dead_air_ms": 287.6,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        49.45,
+        62.95,
+        28.5,
+        81.33,
+        93.23,
+        53.99,
+        100.39,
+        98.39,
+        75.72,
+        42.94,
+        106.77,
+        69.3,
+        92.33,
+        52.19,
+        60.17,
+        84.96,
+        56.31,
+        54.24
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz50-lk-c17e9e47.jsonl"
+    },
+    {
+      "seed": 50,
+      "lock": false,
+      "behaviour": "no_answer",
+      "steps": [
+        [
+          0.0,
+          "transfer_requested"
+        ],
+        [
+          0.02555641950329902,
+          "stale_ring_timeout"
+        ],
+        [
+          0.025572395168882277,
+          "aria_full_reconnect"
+        ],
+        [
+          0.2939168557841732,
+          "ravi_resume"
+        ]
+      ],
+      "verdict": "pass",
+      "reasons": [],
+      "final_phase": "TALKING",
+      "stuck": null,
+      "leaks": [],
+      "reset_tails": [
+        {
+          "start": 1502.18,
+          "end": 1526.65,
+          "phase": "DIALING",
+          "kind": "reset_tail",
+          "tracks": [
+            "aria-voice"
+          ],
+          "dur_ms": 44.5
+        }
+      ],
+      "human_join_tail_ms": [],
+      "hold_entry_tail_ms": [
+        129.6
+      ],
+      "max_dead_air_ms": 317.7,
+      "mismatches": [],
+      "stale_writes": 0,
+      "apply_aborts": 0,
+      "reconcile_latency_ms": [
+        69.92,
+        104.45,
+        87.9,
+        108.09,
+        86.04,
+        48.19,
+        58.69,
+        63.59,
+        68.26,
+        70.67,
+        94.93,
+        101.62,
+        107.51,
+        113.19,
+        80.0,
+        40.34,
+        42.88,
+        108.14,
+        111.36,
+        114.76,
+        116.75,
+        141.29,
+        140.95,
+        149.61,
+        151.64,
+        163.43,
+        213.27,
+        241.89,
+        160.85,
+        186.8,
+        197.13,
+        185.14,
+        218.22,
+        201.85,
+        168.84,
+        136.95,
+        61.95
+      ],
+      "trace": "C:\\Users\\MOIN\\Projects\\warm-transfer\\traces\\fz50-nolk-2f047f99.jsonl"
+    }
+  ]
+}

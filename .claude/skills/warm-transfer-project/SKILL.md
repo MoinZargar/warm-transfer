@@ -5,7 +5,7 @@ description: Full handoff for the warm-transfer project Moin is building to appl
 
 # Warm-transfer project: handoff
 
-Last updated: 2026-12-08. Status: **Version 1: happy path, failure cases 1–8 done** (29 pass + 1 opt-in server-restart test; human-join gap measured against 150 ms by Moin's decision; reset exposure against 300 ms; see the "Findings" sections in `references/v1-implementation.md`). Next step: seeded fuzzer, lock-off experiment, first full report.
+Last updated: 2026-12-08. Status: **Version 1: happy path, failure cases 1–8 done** (29 pass + 1 opt-in server-restart test; human-join gap measured against 150 ms by Moin's decision; reset exposure against 300 ms; see the "Findings" sections in `references/v1-implementation.md`). Seeded fuzzer + lock experiment done (lock off found no mixed state; dead-air limits from Aria-hosted music and a wedged-Aria case documented); first report in `reports/REPORT.md`. Next step: README, architecture diagram, optional real-voice Aria demo.
 
 ## Read in this order
 

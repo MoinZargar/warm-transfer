@@ -418,6 +418,53 @@ How to run:
 - `PYTHONPATH=scripts .venv/Scripts/python -u scripts/run_resets.py --n 10`
 - `RUN_SERVER_RESTART=1 .venv/Scripts/python -m pytest tests/test_resets.py -k server_restart -s` (restarts the LiveKit container)
 
+## Findings: seeded fuzzer and the lock experiment (2026-12-08)
+
+Code: `src/wt/fuzz.py`, `tests/test_fuzz.py` (seeds 1–3 plus a determinism check), `scripts/run_fuzz.py`, `scripts/make_report.py` (writes `reports/REPORT.md`).
+
+**What one seed does.** `random.Random(seed)` picks:
+- Priya's behaviour, weighted toward answer, with random ring delay, briefing length and hang-up time.
+- 2–6 steps with 0–300 ms gaps: a reset (any of the 5 kinds), an injected duplicate or late event (`transfer_requested`, `briefing_done`, stale ring or briefing timer), a burst of 3 injected events fired concurrently, or a pause.
+- Rarely, Ravi hangs up.
+
+The run waits until the call settles: phase TALKING, CONNECTED or DONE, no timers, and Priya's script finished. Then it grades the trace. Any failing seed can be replayed exactly.
+
+**New invariant 4, "DB and hearing agree".** One second after each reconcile, if nothing else happened in between, each connected participant must hear exactly what `routing_for(phase)` says. Only tracks whose owner is present count.
+- Graded from the **audio probes**. The client SDK does not report server-driven unsubscribes: its track stays "subscribed" while the audio stops. A first version built from `sub_event` flagged 31 of 40 clean old traces, so it was dropped.
+
+**Lock experiment.** The same 50 seeds ran with the per-call lock on and with it off (`RECONCILE_LOCK=0`). The periodic reconcile was stretched to 60 s in both arms so it could not hide a stale state. Source: `reports/fuzz/20261208T124759Z-fuzz.json`.
+
+| | Lock on | Lock off |
+|---|---|---|
+| Verdicts | 39 pass / 11 fail / 0 uncertain | 41 pass / 8 fail / 1 uncertain |
+| Privacy leaks outside budgeted tails | 0 | 0 |
+| DB/hearing mismatches | 1 run (seed 45, see below) | 0 |
+| Stale writes rejected by `version` | 0 | 1 |
+| Applies aborted (phase moved mid-apply) | 0 | 170 |
+| Reset exposure tail p50/p95/max | 116.3 / 172.0 / 208.7 ms | 124.2 / 204.6 / 238.7 ms |
+| Reconcile latency p50/p95 | 61.7 / 506.8 ms | 94.0 / 493.9 ms |
+
+**Result: the lock-off arm found no mixed or stale state.** The `version` check plus the abort before each apply stage caught every race: 170 aborted applies and 1 rejected stale write, with no wrong routing left in place. Without the lock the controller does more wasted work (reconcile p50 94.0 vs 61.7 ms), but it is not less safe. As the plan says, this is reported honestly and the topic is dropped. The lock stays as cheap insurance.
+- The human-join tail appeared in 13 lock-on runs but only 1 lock-off run. Not investigated.
+
+**Why runs failed.** Each was checked in its trace. None was a privacy leak.
+
+1. **Dead air after Aria's own connection resets (most failures).** The hold music comes from Aria, so while her session rebuilds, Ravi hears nothing.
+   - One `aria_full_reconnect` gave 501–581 ms (seeds 3, 7 in both arms, 39), just over the 500 ms limit. This matches the reset matrix (p50 398.6 ms).
+   - Two resets close together, at least one of them Aria's, gave 514–1140 ms (seeds 2, 6, 18, 23, 29, 40, 41, 47, 48).
+   - Fix, not built: publish the music from a separate participant.
+2. **Aria wedged: silence for the rest of the call (seed 27, both arms, reproducible).** An Aria full reconnect followed about 60–70 ms later by a resume leaves her SDK listing `aria-voice` and `hold-music`, but the server never gets them back. The server-behind retry runs out, and Ravi hears silence for about 4.9 s, until the ring timeout ends the run.
+   - A republish of her tracks was tried: `publish_track` never returned. That code was removed.
+   - A possible fix, not built: Aria drops the room and joins fresh. Decision pending with Moin.
+3. **Ravi's own outgoing audio stalled (seed 45, lock on).** After two back-to-back Ravi resumes, Priya's client is subscribed to `ravi-voice` (confirmed by her `track_subscribed`), but the frames carry no tone. Routing was right, so this is outside the controller.
+4. **Harness limit (seed 28, lock off: `uncertain`).** Two Ravi full reconnects about 60 ms apart: the run hit the 90 s timeout. An earlier run showed the SDK's `simulate_scenario` never returning for the second one. Resets now have a 10 s timeout and are graded `uncertain`, but this run still timed out elsewhere.
+
+**Fixes made along the way:**
+- **`UpdateSubscriptions` for an absent identity blocks about 3.0 s, then returns 503** (measured: never joined 3020 ms, just left 3007 ms). This held the reconcile lock, and a caller who hung up during that time was never processed: the call stayed CONNECTED (seed 3 in an early run). Fix: each call is capped at `UPDATE_TIMEOUT_S = 0.5` s (normal p95 is 18.9 ms), then goes through the usual "still present?" check.
+- Fuzz harness: wait for Priya's script to end before grading; 10 s timeout per reset injection; split dead-air runs when Ravi leaves the room.
+
+How to run: `PYTHONPATH=scripts .venv/Scripts/python -u scripts/run_fuzz.py --seeds 1-50 --lock both` (about 25 min), then `.venv/Scripts/python scripts/make_report.py`.
+
 ## Day plan (about 7 working days; adjust with Moin)
 
 1. **Day 1, infra and proof of the core claim.**

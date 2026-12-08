@@ -43,7 +43,8 @@ class ToneBot:
                                 rtc.RoomOptions(auto_subscribe=self.auto_subscribe))
         self.tone = Tone(self.room, self.track_name, None if self.silent else TONE_HZ[self.track_name])
         sid = await self.tone.start()
-        self.trace.emit("bot", call_id=self.call_id, who=self.role, ev="joined", track_sid=sid)
+        self.trace.emit("bot", call_id=self.call_id, who=self.role, ev="joined", track_sid=sid,
+                        silent=self.silent)
 
     async def leave(self, ev: str = "left"):
         if self.tone:
