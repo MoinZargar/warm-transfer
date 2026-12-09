@@ -6,6 +6,8 @@ Open-source implementation of the one-room warm-transfer design from Synthio Lab
 The design is theirs. This repo builds it on self-hosted LiveKit, stores the routing in Postgres, and
 measures in milliseconds whether it holds up under resets, races and every way the human side can fail.
 
+Technical spec: [`docs/tech-spec.md`](docs/tech-spec.md).
+
 ## The problem in one example
 
 Ravi (caller) talks to Aria (AI voice agent). Aria needs a nurse, Priya. Aria puts Ravi on hold,
@@ -172,6 +174,12 @@ All numbers come from the run files linked in [`reports/REPORT.md`](reports/REPO
   that hung up on Priya. Departures are now confirmed with the server.
 - `UpdateSubscriptions` for an identity that has just left blocks about 3 s, then returns 503. It
   held the lock and a caller's hang-up was missed, so each call is now capped at 0.5 s.
+
+## Real-voice demo
+
+`demo/` runs the same controller with a real voice agent (`livekit-agents`, free Groq tier) as Aria,
+and you as Ravi and Priya in browser tabs. It is for a video only; no result above comes from it.
+Setup: [`demo/README.md`](demo/README.md).
 
 ## Limits
 

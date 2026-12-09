@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Warm-transfer demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.26.3/dist/livekit-client.umd.js"></script>
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1b; --mute:#6b6a66; --line:#e3e1db;
+          --ravi:#2f6fb0; --aria:#7a4bb3; --priya:#2e8b57; --music:#c07a1f; --warn:#b33a3a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:16px 24px; border-bottom:1px solid var(--line); background:var(--card); display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:18px; margin:0; }
+  .who { font-weight:600; padding:2px 10px; border-radius:999px; color:#fff; }
+  main { max-width:980px; margin:0 auto; padding:20px 24px; display:grid; gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:0 0 10px; }
+  .phase { font-size:28px; font-weight:700; letter-spacing:.02em; }
+  .phase-note { color:var(--mute); }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button.danger { color:var(--warn); border-color:var(--warn); }
+  button:disabled { opacity:.4; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .meter { display:grid; grid-template-columns:150px 1fr 60px; gap:10px; align-items:center; margin:6px 0; }
+  .bar { height:14px; background:#eeece6; border-radius:7px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; border-radius:7px; transition:width 80ms linear; }
+  .tag { font-variant-numeric:tabular-nums; color:var(--mute); text-align:right; }
+  table { border-collapse:collapse; width:100%; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  .ring { animation: pulse 1s infinite; color:var(--warn); font-weight:700; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .lines { max-height:420px; overflow:auto; font-size:14px; }
+  .line { padding:4px 0; border-bottom:1px dashed var(--line); }
+  .line b { display:inline-block; min-width:150px; }
+  .sys { color:var(--mute); font-style:italic; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Warm transfer demo</h1>
+  <span id="who" class="who"></span>
+  <span class="phase-note">One LiveKit room. Who hears whom changes with each phase.</span>
+</header>
+<main>
+  <section class="card">
+    <h2>Call phase</h2>
+    <div class="phase" id="phase">-</div>
+    <div class="phase-note" id="phaseNote"></div>
+  </section>
+
+  <section class="card hidden" id="controls">
+    <h2>Controls</h2>
+    <div class="row" id="raviControls">
+      <button class="primary" id="callBtn">Call the agent</button>
+      <button id="muteBtn" disabled>Mute mic</button>
+      <button id="resetBtn" disabled title="Drops and rebuilds the patient's connection, like a network blip">Simulate network reset</button>
+      <button class="danger" id="hangBtn" disabled>Hang up</button>
+    </div>
+    <div class="row" id="priyaControls">
+      <span id="ringText">Waiting for a transfer…</span>
+      <button class="primary" id="answerBtn" disabled>Answer</button>
+      <button id="declineBtn" disabled>Decline</button>
+      <button id="pMuteBtn" disabled>Mute mic</button>
+      <button class="primary" id="putBtn" disabled>Put him through</button>
+      <button class="danger" id="pHangBtn" disabled>Hang up</button>
+    </div>
+    <div class="phase-note" id="status"></div>
+  </section>
+
+  <section class="card hidden" id="hearing">
+    <h2>What I hear right now (measured from the audio I receive)</h2>
+    <div id="meters"></div>
+  </section>
+
+  <section class="card hidden" id="routing">
+    <h2>Intended routing for this phase</h2>
+    <table><thead><tr><th>Listener</th><th>Hears</th></tr></thead><tbody id="routingBody"></tbody></table>
+  </section>
+
+  <section class="card hidden" id="transcript">
+    <h2>Transcript (the briefing lines are private: the patient cannot hear them)</h2>
+    <div class="lines" id="lines"></div>
+  </section>
+</main>
+<script>
+const LK = LivekitClient;
+const asParam = new URLSearchParams(location.search).get("as") || "monitor";
+// ?as=patient / ?as=nurse are the on-screen names; the LiveKit identities stay ravi / priya.
+const role = { patient: "ravi", nurse: "priya" }[asParam] || asParam;
+const COLORS = { ravi:"var(--ravi)", priya:"var(--priya)", monitor:"var(--ink)" };
+const NOTES = {
+  TALKING: "The patient and the agent are talking.",
+  HOLD: "The patient hears hold music. The agent hears nobody.",
+  DIALING: "The patient hears hold music while the agent rings the nurse.",
+  BRIEFING: "Private briefing: the agent briefs the nurse; the patient hears only music.",
+  CONNECTED: "The patient and the nurse talk directly. The agent is parked.",
+  DONE: "Call ended.",
+};
+const TRACKS = [
+  ["aria-voice", "Agent", "var(--aria)"], ["hold-music", "Hold music", "var(--music)"],
+  ["priya-voice", "Nurse", "var(--priya)"], ["ravi-voice", "Patient", "var(--ravi)"],
+];
+const TRACK_LABEL = { "aria-voice": "Agent", "hold-music": "Hold music", "priya-voice": "Nurse", "ravi-voice": "Patient" };
+const $ = (id) => document.getElementById(id);
+$("who").textContent = { ravi: "Patient", priya: "Nurse", monitor: "Monitor" }[role] || role;
+$("who").style.background = COLORS[role] || "var(--ink)";
+
+let room = null, micTrack = null, actx = null;
+const analysers = {};   // track name -> AnalyserNode
+
+if (role === "ravi" || role === "priya") {
+  $("controls").classList.remove("hidden");
+  $("hearing").classList.remove("hidden");
+  $(role === "ravi" ? "priyaControls" : "raviControls").classList.add("hidden");
+  for (const [name, label, color] of TRACKS) {
+    if (name === `${role}-voice`) continue;
+    $("meters").insertAdjacentHTML("beforeend",
+      `<div class="meter"><span>${label}</span><div class="bar"><i id="m-${name}" style="background:${color}"></i></div><span class="tag" id="t-${name}">silent</span></div>`);
+  }
+} else {
+  $("routing").classList.remove("hidden");
+  $("transcript").classList.remove("hidden");
+}
+
+function status(t) { $("status").textContent = t; }
+
+async function join() {
+  const res = await fetch(`/api/token?role=${role}`);
+  const info = await res.json();
+  if (info.error) { status(info.error); return false; }
+  actx = actx || new AudioContext();
+  await actx.resume();
+  room = new LK.Room({ adaptiveStream: false, dynacast: false });
+  room.on(LK.RoomEvent.TrackSubscribed, (track, pub) => {
+    if (track.kind !== "audio") return;
+    const el = track.attach(); el.autoplay = true; document.body.appendChild(el);
+    const src = actx.createMediaStreamSource(new MediaStream([track.mediaStreamTrack]));
+    const an = actx.createAnalyser(); an.fftSize = 1024; src.connect(an);
+    analysers[pub.trackName] = an;
+  });
+  room.on(LK.RoomEvent.TrackUnsubscribed, (track, pub) => {
+    track.detach().forEach((el) => el.remove());
+    delete analysers[pub.trackName];
+  });
+  room.on(LK.RoomEvent.Disconnected, () => { status("Disconnected."); leftUi(); });
+  room.on(LK.RoomEvent.Reconnecting, () => status("Reconnecting…"));
+  room.on(LK.RoomEvent.Reconnected, () => status("Reconnected."));
+  room.on(LK.RoomEvent.DataReceived, (payload, p, kind, topic) => {
+    if (topic !== "wt.control") return;
+    const msg = JSON.parse(new TextDecoder().decode(payload));
+    if (msg.type === "ack") status(`The agent received "${msg.of}".`);
+  });
+  await room.connect(info.url, info.token, { autoSubscribe: true });
+  micTrack = await LK.createLocalAudioTrack({ echoCancellation: true, noiseSuppression: true });
+  await room.localParticipant.publishTrack(micTrack, { name: `${role}-voice`, source: LK.Track.Source.Microphone });
+  status(`Connected to ${info.room}.`);
+  return true;
+}
+
+async function leave() { if (room) await room.disconnect(); }
+
+function leftUi() {
+  room = null; micTrack = null;
+  if (role === "ravi") {
+    $("callBtn").disabled = false; $("hangBtn").disabled = true; $("muteBtn").disabled = true; $("resetBtn").disabled = true;
+  } else {
+    $("putBtn").disabled = true; $("pHangBtn").disabled = true; $("pMuteBtn").disabled = true;
+  }
+}
+
+function toggleMute(btn) {
+  if (!micTrack) return;
+  if (micTrack.isMuted) { micTrack.unmute(); btn.textContent = "Mute mic"; }
+  else { micTrack.mute(); btn.textContent = "Unmute mic"; }
+}
+
+async function sendControl(type) {
+  if (!room) return;
+  await room.localParticipant.publishData(new TextEncoder().encode(JSON.stringify({ type })),
+    { reliable: true, topic: "wt.control", destinationIdentities: ["aria"] });
+  status(`Sent "${type}".`);
+}
+
+// Ravi
+$("callBtn").onclick = async () => {
+  $("callBtn").disabled = true;
+  if (await join()) { $("hangBtn").disabled = false; $("muteBtn").disabled = false; $("resetBtn").disabled = false; }
+  else $("callBtn").disabled = false;
+};
+$("hangBtn").onclick = leave;
+$("muteBtn").onclick = () => toggleMute($("muteBtn"));
+$("resetBtn").onclick = async () => {
+  if (!room) return;
+  status("Simulating a full reconnect…");
+  await room.simulateScenario("full-reconnect");
+};
+
+// Priya
+$("answerBtn").onclick = async () => {
+  $("answerBtn").disabled = true; $("declineBtn").disabled = true;
+  if (await join()) { $("putBtn").disabled = false; $("pHangBtn").disabled = false; $("pMuteBtn").disabled = false; }
+};
+$("declineBtn").onclick = async () => {
+  $("answerBtn").disabled = true; $("declineBtn").disabled = true;
+  await fetch("/api/decline", { method: "POST" });
+  status("Declined.");
+};
+$("putBtn").onclick = () => sendControl("put_through");
+$("pHangBtn").onclick = leave;
+$("pMuteBtn").onclick = () => toggleMute($("pMuteBtn"));
+
+// meters: RMS level of each received track
+const buf = new Float32Array(1024);
+function drawMeters() {
+  for (const [name] of TRACKS) {
+    const bar = $(`m-${name}`); if (!bar) continue;
+    const an = analysers[name];
+    let rms = 0;
+    if (an) { an.getFloatTimeDomainData(buf); for (const v of buf) rms += v * v; rms = Math.sqrt(rms / buf.length); }
+    const pct = Math.min(100, rms * 400);
+    bar.style.width = pct + "%";
+    $(`t-${name}`).textContent = pct > 3 ? "hearing" : "silent";
+  }
+  requestAnimationFrame(drawMeters);
+}
+requestAnimationFrame(drawMeters);
+
+// state from the demo server
+let shown = 0;
+async function poll() {
+  try {
+    const s = await (await fetch("/api/state")).json();
+    $("phase").textContent = s.phase || "-";
+    $("phaseNote").textContent = NOTES[s.phase] || "";
+    if (role === "priya") {
+      const ringing = s.ringing && !room;
+      $("ringText").textContent = ringing ? "Incoming transfer from the agent" : (room ? "On the call" : "Waiting for a transfer…");
+      $("ringText").className = ringing ? "ring" : "";
+      $("answerBtn").disabled = !ringing; $("declineBtn").disabled = !ringing;
+    }
+    if (role === "monitor") {
+      const names = { ravi: "Patient", aria: "Agent", priya: "Nurse" };
+      $("routingBody").innerHTML = Object.entries(s.routing || {}).map(([k, v]) =>
+        `<tr><td>${names[k] || k}</td><td>${v.length ? v.map((t) => TRACK_LABEL[t] || t).join(", ") : "nobody"}</td></tr>`).join("");
+      const lines = s.transcript || [];
+      if (lines.length !== shown) {
+        $("lines").innerHTML = lines.map((l) => l.who === "system"
+          ? `<div class="line sys">${l.text}</div>`
+          : `<div class="line"><b>${l.who}</b> ${l.text.replace(/</g, "&lt;")}</div>`).join("");
+        $("lines").scrollTop = 1e9; shown = lines.length;
+      }
+    }
+  } catch (e) { /* server restarting */ }
+  setTimeout(poll, 300);
+}
+poll();
+</script>
+</body>
+</html>

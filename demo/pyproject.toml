@@ -1,0 +1,18 @@
+[project]
+name = "warm-transfer-demo"
+version = "0.1.0"
+description = "Real-voice demo for the warm-transfer controller (video only, not used by the tests)"
+requires-python = ">=3.12"
+dependencies = [
+    "livekit-agents[deepgram,groq,silero]==1.9.1",
+    "livekit-api>=2.0.1",
+    "asyncpg==0.32.0",
+    "numpy",
+    "python-dotenv==1.2.4",
+    "aiohttp",
+    # Newer onnxruntime needs a newer Microsoft C++ runtime (14.40+) than many Windows machines have.
+    "onnxruntime==1.20.1",
+]
+
+[tool.uv]
+package = false
