@@ -1,0 +1,1317 @@
+{
+  "started_utc": "2026-12-09T06:56:22.615437+00:00",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "python": "3.13.17",
+    "docker": "29.10.1",
+    "livekit_server": "livekit-server version 1.13.11"
+  },
+  "config": {
+    "fast_path": false,
+    "reconcile_lock": true
+  },
+  "verdicts": {
+    "pass": 10,
+    "fail": 0,
+    "uncertain": 0
+  },
+  "runs_with_leak": 0,
+  "leak_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "max": null
+  },
+  "hold_entry_tail_ms": {
+    "n": 10,
+    "p50": 155.4,
+    "p95": 164.2,
+    "max": 164.2
+  },
+  "human_join_tail_ms": {
+    "n": 1,
+    "p50": 108.5,
+    "p95": 108.5,
+    "max": 108.5
+  },
+  "runs_with_human_join_tail": 1,
+  "max_dead_air_ms": {
+    "n": 10,
+    "p50": 0.0,
+    "p95": 82.0,
+    "max": 82.0
+  },
+  "reconcile_latency_ms": {
+    "n": 125,
+    "p50": 22.9,
+    "p95": 94.2,
+    "max": 139.4
+  },
+  "apply_call_ms": {
+    "n": 404,
+    "p50": 1.7,
+    "p95": 5.2,
+    "max": 16.2
+  },
+  "fast_path_ms": {
+    "n": 0,
+    "p50": null,
+    "p95": null,
+    "max": null
+  },
+  "stream_anomaly_runs": 0,
+  "runs": [
+    {
+      "call_id": "happy-6a1d2dc9",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          54,
+          "TALKING"
+        ],
+        [
+          903,
+          "HOLD"
+        ],
+        [
+          916,
+          "DIALING"
+        ],
+        [
+          1606,
+          "BRIEFING"
+        ],
+        [
+          3552,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        142.7
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 902.82,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 916.5,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1605.6,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3552.46,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        24.14,
+        25.72,
+        22.37,
+        30.45,
+        21.51,
+        42.38,
+        35.82,
+        15.0,
+        12.9,
+        41.98,
+        65.12,
+        38.34
+      ],
+      "apply_call_ms": [
+        3.78,
+        1.7,
+        1.36,
+        1.45,
+        3.32,
+        6.25,
+        1.7,
+        2.44,
+        1.95,
+        1.47,
+        1.19,
+        1.65,
+        1.33,
+        2.01,
+        1.51,
+        1.23,
+        1.77,
+        1.61,
+        1.24,
+        2.56,
+        2.66,
+        8.46,
+        2.51,
+        3.31,
+        2.46,
+        1.64,
+        1.63,
+        2.24,
+        1.88,
+        3.75,
+        2.91,
+        2.26,
+        1.38,
+        1.0,
+        1.51,
+        1.04,
+        5.18,
+        7.27,
+        4.24,
+        3.76
+      ],
+      "stream_anomalies": [],
+      "i": 0,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-dbc73066",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          14,
+          "TALKING"
+        ],
+        [
+          647,
+          "HOLD"
+        ],
+        [
+          662,
+          "DIALING"
+        ],
+        [
+          1378,
+          "BRIEFING"
+        ],
+        [
+          3300,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        163.8
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 646.75,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 661.76,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1377.76,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3300.16,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        16.87,
+        18.33,
+        17.99,
+        30.31,
+        18.49,
+        32.97,
+        17.5,
+        19.61,
+        16.27,
+        63.28,
+        85.07,
+        21.42
+      ],
+      "apply_call_ms": [
+        4.56,
+        1.61,
+        1.81,
+        1.44,
+        2.07,
+        5.09,
+        1.7,
+        1.8,
+        1.43,
+        1.23,
+        1.33,
+        1.07,
+        0.99,
+        2.18,
+        1.85,
+        1.53,
+        1.57,
+        1.16,
+        1.25,
+        2.5,
+        2.04,
+        5.14,
+        2.1,
+        2.7,
+        1.9,
+        1.72,
+        1.71,
+        1.77,
+        1.82,
+        2.38,
+        1.84,
+        1.56,
+        1.23,
+        1.83,
+        1.7,
+        1.69,
+        3.26,
+        3.03,
+        1.52,
+        1.14
+      ],
+      "stream_anomalies": [],
+      "i": 1,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-4822f669",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          15,
+          "TALKING"
+        ],
+        [
+          664,
+          "HOLD"
+        ],
+        [
+          680,
+          "DIALING"
+        ],
+        [
+          1395,
+          "BRIEFING"
+        ],
+        [
+          3356,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        163.1
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 664.41,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 680.48,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1395.46,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3356.04,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        16.26,
+        17.12,
+        22.52,
+        33.56,
+        18.53,
+        32.61,
+        20.27,
+        15.05,
+        27.73,
+        41.89,
+        64.33,
+        40.28
+      ],
+      "apply_call_ms": [
+        1.96,
+        1.97,
+        1.72,
+        1.49,
+        2.05,
+        4.7,
+        1.4,
+        2.66,
+        2.29,
+        1.59,
+        1.51,
+        1.2,
+        1.29,
+        1.37,
+        1.11,
+        1.76,
+        2.38,
+        2.0,
+        1.41,
+        2.26,
+        1.85,
+        4.98,
+        1.68,
+        1.63,
+        1.6,
+        1.51,
+        2.66,
+        2.14,
+        4.04,
+        2.64,
+        2.01,
+        2.36,
+        1.38,
+        1.66,
+        1.5,
+        1.47,
+        1.04,
+        0.86,
+        2.12,
+        1.63
+      ],
+      "stream_anomalies": [],
+      "i": 2,
+      "ravi_subscribed_to_priya_while_private": true,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-61389f7d",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          14,
+          "TALKING"
+        ],
+        [
+          670,
+          "HOLD"
+        ],
+        [
+          688,
+          "DIALING"
+        ],
+        [
+          1390,
+          "BRIEFING"
+        ],
+        [
+          3323,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        164.2
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 669.52,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 687.91,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1390.13,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3323.46,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        16.67,
+        17.4,
+        22.4,
+        30.42,
+        18.17,
+        34.07,
+        25.71,
+        16.15,
+        20.92,
+        63.3,
+        87.45,
+        27.23
+      ],
+      "apply_call_ms": [
+        3.22,
+        3.65,
+        1.45,
+        1.18,
+        2.62,
+        4.47,
+        1.8,
+        2.33,
+        2.33,
+        1.48,
+        1.59,
+        1.24,
+        1.63,
+        1.23,
+        1.6,
+        2.01,
+        2.77,
+        2.43,
+        1.32,
+        2.77,
+        2.4,
+        5.4,
+        3.37,
+        3.27,
+        3.06,
+        2.06,
+        5.01,
+        4.61,
+        4.29,
+        2.51,
+        2.24,
+        2.01,
+        1.7,
+        1.42,
+        1.12,
+        1.05,
+        1.61,
+        2.09,
+        2.29,
+        3.04
+      ],
+      "stream_anomalies": [],
+      "i": 3,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-427a4870",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          39,
+          "TALKING"
+        ],
+        [
+          799,
+          "HOLD"
+        ],
+        [
+          821,
+          "DIALING"
+        ],
+        [
+          1538,
+          "BRIEFING"
+        ],
+        [
+          3483,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        158.2
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 798.99,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 821.4,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1537.7,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3483.31,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        20.1,
+        26.23,
+        18.97,
+        38.83,
+        20.84,
+        15.05,
+        22.94,
+        43.64,
+        51.48,
+        19.18,
+        50.47,
+        76.4,
+        95.77,
+        41.53
+      ],
+      "apply_call_ms": [
+        3.98,
+        3.73,
+        5.44,
+        2.82,
+        2.34,
+        2.6,
+        1.22,
+        5.91,
+        8.42,
+        1.76,
+        3.08,
+        2.87,
+        3.02,
+        2.28,
+        1.71,
+        3.03,
+        3.16,
+        2.59,
+        1.7,
+        2.09,
+        2.83,
+        4.62,
+        4.02,
+        3.52,
+        5.25,
+        1.91,
+        1.9,
+        2.03,
+        4.17,
+        1.63,
+        1.29,
+        1.26,
+        1.99,
+        1.63,
+        1.46,
+        1.02,
+        1.23,
+        0.99,
+        1.35,
+        0.94,
+        0.93,
+        1.59,
+        1.66
+      ],
+      "stream_anomalies": [],
+      "i": 4,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-6beac4aa",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          15,
+          "TALKING"
+        ],
+        [
+          735,
+          "HOLD"
+        ],
+        [
+          750,
+          "DIALING"
+        ],
+        [
+          1451,
+          "BRIEFING"
+        ],
+        [
+          3387,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        148.6
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 735.19,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 750.36,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1451.32,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3387.43,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        16.77,
+        16.54,
+        16.51,
+        33.66,
+        19.29,
+        33.39,
+        37.89,
+        17.63,
+        29.56,
+        63.76,
+        89.01,
+        22.98
+      ],
+      "apply_call_ms": [
+        1.77,
+        3.47,
+        2.0,
+        1.35,
+        2.47,
+        6.34,
+        1.36,
+        2.73,
+        2.76,
+        1.54,
+        1.93,
+        1.65,
+        1.35,
+        1.44,
+        1.86,
+        1.38,
+        3.52,
+        3.0,
+        1.35,
+        2.7,
+        2.32,
+        5.28,
+        1.89,
+        1.58,
+        1.5,
+        3.77,
+        1.84,
+        1.52,
+        1.43,
+        1.46,
+        1.31,
+        1.1,
+        5.75,
+        3.54,
+        3.04,
+        3.98,
+        1.2,
+        1.39,
+        1.56,
+        1.26
+      ],
+      "stream_anomalies": [],
+      "i": 5,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-5fa57a5d",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          14,
+          "TALKING"
+        ],
+        [
+          715,
+          "HOLD"
+        ],
+        [
+          730,
+          "DIALING"
+        ],
+        [
+          1474,
+          "BRIEFING"
+        ],
+        [
+          3368,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        144.2
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 714.58,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 729.56,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1474.05,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3367.54,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        19.72,
+        18.89,
+        8.28,
+        13.27,
+        14.51,
+        29.23,
+        18.38,
+        28.53,
+        38.51,
+        14.1,
+        94.22,
+        139.43,
+        22.34
+      ],
+      "apply_call_ms": [
+        1.07,
+        1.09,
+        0.92,
+        1.8,
+        2.25,
+        1.59,
+        1.38,
+        3.81,
+        1.72,
+        3.37,
+        1.27,
+        1.26,
+        0.95,
+        0.94,
+        1.8,
+        1.58,
+        1.2,
+        1.05,
+        1.05,
+        1.38,
+        3.65,
+        3.18,
+        9.31,
+        1.59,
+        1.36,
+        1.45,
+        4.0,
+        4.63,
+        3.96,
+        4.83,
+        1.71,
+        1.75,
+        2.13,
+        1.48,
+        2.61,
+        2.18,
+        1.9,
+        1.12,
+        1.06,
+        1.72,
+        1.36
+      ],
+      "stream_anomalies": [],
+      "i": 6,
+      "ravi_subscribed_to_priya_while_private": true,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-82cef504",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          14,
+          "TALKING"
+        ],
+        [
+          798,
+          "HOLD"
+        ],
+        [
+          814,
+          "DIALING"
+        ],
+        [
+          1501,
+          "BRIEFING"
+        ],
+        [
+          3436,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        161.0
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 798.42,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 813.53,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1501.4,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3435.61,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        16.15,
+        15.46,
+        12.29,
+        21.01,
+        34.31,
+        15.95,
+        18.95,
+        34.07,
+        35.73,
+        18.51,
+        66.04,
+        94.82,
+        22.79
+      ],
+      "apply_call_ms": [
+        1.83,
+        1.66,
+        6.47,
+        1.37,
+        1.18,
+        2.1,
+        1.26,
+        3.28,
+        7.55,
+        1.35,
+        2.02,
+        1.53,
+        1.19,
+        1.13,
+        0.97,
+        1.81,
+        1.32,
+        0.99,
+        3.15,
+        3.24,
+        2.89,
+        16.24,
+        1.8,
+        1.45,
+        1.2,
+        1.21,
+        2.95,
+        2.56,
+        2.34,
+        1.73,
+        1.42,
+        1.19,
+        0.98,
+        1.62,
+        1.46,
+        1.5,
+        1.21,
+        1.75,
+        2.13,
+        1.68
+      ],
+      "stream_anomalies": [],
+      "i": 7,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-5173cce4",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          18,
+          "TALKING"
+        ],
+        [
+          706,
+          "HOLD"
+        ],
+        [
+          722,
+          "DIALING"
+        ],
+        [
+          1464,
+          "BRIEFING"
+        ],
+        [
+          3363,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        154.4
+      ],
+      "human_join_tail_ms": [
+        108.5
+      ],
+      "reset_tails": [],
+      "max_dead_air_ms": 0.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 705.84,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 722.42,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1464.23,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3363.34,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        16.99,
+        18.85,
+        23.73,
+        31.63,
+        23.28,
+        33.63,
+        31.78,
+        14.51,
+        15.91,
+        104.61,
+        138.89,
+        20.65
+      ],
+      "apply_call_ms": [
+        1.86,
+        1.97,
+        1.32,
+        1.68,
+        1.97,
+        4.64,
+        1.74,
+        1.68,
+        1.26,
+        1.11,
+        1.35,
+        1.22,
+        1.24,
+        1.14,
+        0.99,
+        1.09,
+        1.36,
+        1.23,
+        1.25,
+        2.65,
+        2.52,
+        12.37,
+        1.82,
+        1.57,
+        1.62,
+        2.04,
+        3.3,
+        2.85,
+        4.2,
+        1.58,
+        1.32,
+        1.22,
+        1.51,
+        1.43,
+        1.17,
+        1.04,
+        1.04,
+        0.91,
+        1.34,
+        1.1
+      ],
+      "stream_anomalies": [],
+      "i": 8,
+      "ravi_subscribed_to_priya_while_private": true,
+      "fast_path_ms": []
+    },
+    {
+      "call_id": "happy-e11a2fb0",
+      "verdict": "pass",
+      "reasons": [],
+      "phases": [
+        [
+          16,
+          "TALKING"
+        ],
+        [
+          765,
+          "HOLD"
+        ],
+        [
+          782,
+          "DIALING"
+        ],
+        [
+          1477,
+          "BRIEFING"
+        ],
+        [
+          3411,
+          "CONNECTED"
+        ]
+      ],
+      "final_phase": "CONNECTED",
+      "ravi_final_hearing": [
+        "priya-voice"
+      ],
+      "leaks": [],
+      "hold_entry_tail_ms": [
+        155.4
+      ],
+      "human_join_tail_ms": [],
+      "reset_tails": [],
+      "max_dead_air_ms": 82.0,
+      "transition_gaps": [
+        {
+          "from": "TALKING",
+          "to": "HOLD",
+          "t_ms": 765.09,
+          "max_gap_ms": 82.0
+        },
+        {
+          "from": "HOLD",
+          "to": "DIALING",
+          "t_ms": 782.34,
+          "max_gap_ms": 82.0
+        },
+        {
+          "from": "DIALING",
+          "to": "BRIEFING",
+          "t_ms": 1476.52,
+          "max_gap_ms": 0.0
+        },
+        {
+          "from": "BRIEFING",
+          "to": "CONNECTED",
+          "t_ms": 3410.6,
+          "max_gap_ms": 0.0
+        }
+      ],
+      "reconcile_latency_ms": [
+        17.35,
+        18.63,
+        11.07,
+        16.54,
+        30.19,
+        10.35,
+        19.35,
+        36.4,
+        36.45,
+        12.09,
+        60.98,
+        98.8,
+        26.81
+      ],
+      "apply_call_ms": [
+        1.63,
+        3.8,
+        1.87,
+        2.92,
+        1.27,
+        1.26,
+        1.12,
+        1.76,
+        3.39,
+        1.53,
+        1.47,
+        1.14,
+        1.97,
+        1.42,
+        1.06,
+        1.03,
+        1.01,
+        0.86,
+        0.83,
+        10.04,
+        9.23,
+        15.67,
+        1.79,
+        1.53,
+        1.47,
+        1.25,
+        2.2,
+        3.96,
+        4.08,
+        1.77,
+        1.44,
+        1.3,
+        4.18,
+        1.3,
+        1.05,
+        1.01,
+        1.42,
+        1.18,
+        7.58,
+        6.92
+      ],
+      "stream_anomalies": [],
+      "i": 9,
+      "ravi_subscribed_to_priya_while_private": false,
+      "fast_path_ms": []
+    }
+  ]
+}

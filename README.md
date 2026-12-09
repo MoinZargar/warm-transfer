@@ -143,16 +143,17 @@ All numbers come from the run files linked in [`reports/REPORT.md`](reports/REPO
 - **The reset leak is real.** In the first spike, a full reconnect, a rejoin or a republish restored
   default subscriptions in 5/5 trials each. A quick ICE resume kept them (0/5 leaked).
 - **Happy path, 10 runs:** 10 pass, 0 leaks. When hold starts, Ravi still hears Aria for
-  p50 130.9 ms (in-flight audio after the unsubscribe). Max dead air per run p50 20.0 ms.
-- **One reset during the briefing, 10 runs per kind, 50 total:** 50 pass.
+  p50 153.1 ms (in-flight audio after the unsubscribe). Max dead air per run p50 0.0 ms, max 64.2 ms.
+  Reconcile p50 26.3 ms; one `UpdateSubscriptions` call p50 1.9 ms.
+- **One reset during the briefing, 10 runs per kind, 50 total:** 50 pass, 0 leaks.
 
 | Reset | Runs where Ravi heard any briefing | Exposure max | Max dead air max |
 |---|---|---|---|
-| Ravi resume | 0/10 | — | 20.0 ms |
-| Ravi full reconnect | 6/10 | 284.6 ms | 279.1 ms |
-| Ravi rejoin | 0/10 | — | 49.6 ms |
-| Aria resume | 0/10 | — | 110.4 ms |
-| Aria full reconnect | 2/10 | 72.3 ms | 419.1 ms |
+| Ravi resume | 0/10 | — | 82.5 ms |
+| Ravi full reconnect | 10/10 | 216.2 ms | 126.2 ms |
+| Ravi rejoin | 10/10 | 194.9 ms | 122.8 ms |
+| Aria resume | 0/10 | — | 109.2 ms |
+| Aria full reconnect | 1/10 | 70.0 ms | 400.0 ms |
 
 - **Fuzzer, 50 seeds × lock on/off:** 0 privacy leaks in 100 runs. With the per-call lock turned off,
   no mixed or stale routing appeared: the version check and the per-stage abort caught every race
@@ -160,8 +161,10 @@ All numbers come from the run files linked in [`reports/REPORT.md`](reports/REPO
 
 ## What the tests found
 
-- Without a fast path, Ravi heard Priya for p50 286.7 ms when she joined: 10/10 runs. A reconciler
-  that only reacts is too slow; blocking from Aria's local view fixed it.
+- Without a fast path, Ravi heard Priya for p50 286.7 ms when she joined in 10/10 runs of the first
+  measurement (`reports/happy-path/20261208T102407Z-happy-fp0.json`). A reconciler that only reacts
+  was too slow; blocking from Aria's local view fixed it. On the final code the reconciler is faster:
+  without the fast path 1/10 runs had a join tail (108.5 ms, under the 150 ms budget); with it, 0/10.
 - After Aria's own reconnect, her SDK reports a republished track before the server lists it. An
   unsubscribe for a sid the server doesn't know yet is accepted silently and does nothing. Ravi
   heard the briefing for up to 2163.6 ms, until retries were added while the server lags.
@@ -174,11 +177,12 @@ All numbers come from the run files linked in [`reports/REPORT.md`](reports/REPO
 
 - Local Docker on one laptop; bots instead of phones; no SIP. Numbers depend on the machine.
 - **Join and reset tails are measured, not prevented.** When Priya joins, or Ravi fully reconnects,
-  the server subscribes him by default before anyone can react. Worst seen: 98.1 ms when Priya
-  joins (budget 150 ms) and 284.6 ms after Ravi's full reconnect (budget 300 ms). Publisher-side allow-lists would close this;
+  the server subscribes him by default before anyone can react. Worst seen in the final reset
+  runs: 216.2 ms after Ravi's full reconnect (budget 300 ms). An earlier happy-path run saw 98.1 ms
+  when Priya joins (budget 150 ms); the final one saw none. Publisher-side allow-lists would close this;
   not built.
 - **The hold music comes from Aria,** so while Aria's own connection rebuilds, Ravi hears silence:
-  up to 419.1 ms for one reset, and 500–1140 ms when resets come close together in the fuzzer. Music
+  up to 400.0 ms for one reset, and 500–1140 ms when resets come close together in the fuzzer. Music
   from a separate participant would fix it; not built.
 - **One reproducible stuck case:** an Aria full reconnect followed about 70 ms later by a resume
   leaves her SDK unable to publish. Ravi hears silence until the ring timeout returns the call

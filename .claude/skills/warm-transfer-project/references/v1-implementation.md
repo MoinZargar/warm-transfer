@@ -465,6 +465,24 @@ The run waits until the call settles: phase TALKING, CONNECTED or DONE, no timer
 
 How to run: `PYTHONPATH=scripts .venv/Scripts/python -u scripts/run_fuzz.py --seeds 1-50 --lock both` (about 25 min), then `.venv/Scripts/python scripts/make_report.py`.
 
+## Final measurement on the finished code (2026-12-09)
+
+Run on mains power, after the fuzzer fixes (0.5 s `UpdateSubscriptions` cap, etc.). These are the numbers in the README and `reports/REPORT.md`.
+
+- Happy path, fast path off: `reports/happy-path/20261209T065623Z-happy-fp0.json`: 10 pass, 0 leaks. Join tail in 1/10 runs, 108.5 ms (under the 150 ms budget). Reconcile p50 22.9 ms.
+- Happy path, fast path on: `reports/happy-path/20261209T065714Z-happy-fp1.json`: 10 pass, 0 leaks. Hold-entry p50 153.1 / max 171.9 ms. No join tail. Dead air max 64.2 ms. Reconcile p50 26.3 ms, apply call p50 1.9 ms, fast path p50 7.1 ms.
+- Reset matrix: `reports/resets/20261209T070417Z-resets-fp1.json`: 50 pass, 0 leaks.
+
+| Reset | Runs with exposure | Exposure max | Max dead air max |
+|---|---|---|---|
+| ravi_resume | 0/10 | — | 82.5 ms |
+| ravi_full_reconnect | 10/10 | 216.2 ms | 126.2 ms |
+| ravi_rejoin | 10/10 | 194.9 ms | 122.8 ms |
+| aria_resume | 0/10 | — | 109.2 ms |
+| aria_full_reconnect | 1/10 | 70.0 ms | 400.0 ms |
+
+Note: an earlier attempt the same day ran on battery power (CPU throttled, about 2x slower). Moin chose to discard those reports and keep only the mains-power runs.
+
 ## Day plan (about 7 working days; adjust with Moin)
 
 1. **Day 1, infra and proof of the core claim.**
